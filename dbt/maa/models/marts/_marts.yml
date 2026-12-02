@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: fct_sinistres
+    description: "Une ligne par sinistre Silver valide. Les clés des référentiels sont nulles si la correspondance est absente."
+    columns:
+      - name: id_sinistre
+        description: "Identifiant du dossier, unique dans la table de faits."
+        data_tests: [not_null, unique]
+      - name: id_assure_pseudo
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_assure')
+                field: id_assure_pseudo
+      - name: id_contrat_pseudo
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_contrat')
+                field: id_contrat_pseudo
+      - name: id_prestataire
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_prestataire')
+                field: id_prestataire
+      - name: date_survenance
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_jour
+      - name: date_declaration
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_jour
+
+  - name: dim_assure
+    description: "Un assuré par clé pseudonymisée. L’âge à la date de référence, le sexe et la zone sont destinés à l’audit."
+    columns:
+      - name: id_assure_pseudo
+        data_tests: [not_null, unique]
+
+  - name: dim_contrat
+    description: "Un contrat par clé pseudonymisée, avec ses garanties et la clé pseudonymisée de l’assuré."
+    columns:
+      - name: id_contrat_pseudo
+        data_tests: [not_null, unique]
+
+  - name: dim_prestataire
+    description: "Un prestataire par identifiant métier, avec son type et son agrément MAA."
+    columns:
+      - name: id_prestataire
+        data_tests: [not_null, unique]
+
+  - name: dim_date
+    description: "Une ligne par jour, de la première survenance à la dernière déclaration des sinistres valides."
+    columns:
+      - name: date_jour
+        data_tests: [not_null, unique]
+
+  - name: sinistres_rejets
+    description: "Sinistres écartés des faits. La source, la partition et l’offset permettent de retrouver l’événement Bronze."
+    columns:
+      - name: motif_rejet
+        data_tests: [not_null]

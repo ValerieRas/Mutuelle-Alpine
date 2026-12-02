@@ -5,7 +5,7 @@ Membres : BADIN-LÉGER Maxence, RASOLOFOARISON Valérie et Hammadi Sabrina
 ================================================================================
 RÈGLES
 - Une entrée par usage significatif (pas chaque autocomplétion).
-- Règle de l’équipe : à chaque appel à une IA, créer ou compléter une entrée selon AGENTS.md. Remplir tous les champs et demander au membre toute information manquante.
+- À chaque appel à une IA, créer ou compléter une entrée selon AGENTS.md. Sur le même sujet, noter chaque question de compréhension, réponse ou correction avec ses durées dans l’entrée existante. Demander les informations manquantes et laisser le membre choisir qui estime les durées.
 - Être honnête : un journal qui ne mentionne aucun refus ni aucune correction n'est pas crédible.
 - Ne JAMAIS coller de données personnelles (même fictives de bronze.assures) dans un outil d'IA externe.
 
@@ -22,7 +22,8 @@ RÉSULTAT   : ACCEPTÉ | ACCEPTÉ APRÈS CORRECTION | REFUSÉ
 CE QUI A ÉTÉ REFUSÉ / CORRIGÉ :
              (ce qui était faux, risqué ou inadapté ; comment vous l'avez détecté : test, doc, revue)
 VÉRIFICATION : (test dbt, pytest, lecture doc officielle, relecture binôme...)
-TEMPS      : estimé gagné / perdu
+TEMPS      : délai IA / lecture du chat / relecture dans l’éditeur / autre travail humain / temps sans IA / gain ou perte / provenance et hypothèses
+RELANCE n  : question ou demande / réponse ou correction / temps de l’itération
 --------------------------------------------------------------------------------
 
 BILAN FINAL (obligatoire, 10-15 lignes)
@@ -127,4 +128,165 @@ RÉSULTAT   : ACCEPTÉ APRÈS CORRECTION — PR créée : #6. Sabrina a validé 
 CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : La boucle existante imputait la durée totale du programme à la perte d’attribution. À 60 s de fonctionnement, une seule lecture vide sans partition provoquait une erreur immédiate. L’ébauche ciblée de l’agent a été adaptée pour mesurer chaque période sans attribution, démarrer le délai d’inactivité à la réattribution et honorer un arrêt demandé pendant une lecture vide. Les mécanismes de commit et d’idempotence existants ont été conservés après contrôle.
 VÉRIFICATION : Codex a relu le cahier de TP p. 3–4, les scripts, les tests et l’historique Git. Neuf tests passaient sur la base initiale. Trois nouveaux scénarios ont échoué avant la correction. Les quatorze tests du dépôt passent ensuite, y compris SIGINT, SIGTERM, rollback et commit partiel. Sur un topic temporaire à trois partitions et une base isolée : 12 080 événements écrits, zéro lu à la reprise, 12 080 relus pour zéro ajout au rejeu forcé. Lignes et horodatages identiques après rejeu. Topic de test supprimé. Contrôle séparé des quatre CSV : 4 000, 4 909, 120 et 2 841 lignes, zéro ajout au second chargement.
 TEMPS      : Environ 4 min 30 s mesurées jusqu’à la vérification des résultats. Suite de tests finale mesurée par pytest en 13,82 s (incluse). Temps de relecture et estimation du gain ou de la perte par Sabrina en attente.
+--------------------------------------------------------------------------------
+#ID        : 008
+DATE       : 2026-11-20
+AUTEUR     : Sabrina
+LOT TP     : L1 — Diagnostic du démarrage de Kafka UI
+OUTIL      : Codex
+POURQUOI   : Comprendre trois erreurs Docker et leur effet sur le broker du TP.
+DEMANDE    : Vérifier si le refus du registre, l’option -up et le Dockerfile manquant sont normaux.
+RÉSULTAT   : Diagnostic communiqué. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : up est une sous-commande. Le démarrage global sollicite l’API dont api/Dockerfile est absent. Le profil ui est facultatif en L1.
+VÉRIFICATION : La sortie de Sabrina indique que Kafka tourne. Codex a relu docker-compose.yml et vérifié le registre : le manifeste v1.0.0 est accessible anonymement, mais le client Docker local reçoit HTTP 403 lors de la demande de jeton. La cause exacte du refus côté client reste à établir.
+             Relance : Sabrina voit uniquement __consumer_offsets. Codex a confirmé la liste en lecture seule et expliqué le rôle du topic interne et l’absence du topic métier sur le Mac.
+             Sabrina a créé le topic sur son Mac puis demandé à le visualiser. Codex a téléchargé l’image publique v1.0.0 avec une configuration Docker temporaire, lancé kafka-ui puis vérifié via son API le topic maa.sinistres.declares.v1 : trois partitions synchronisées, offsets de début et de fin à zéro.
+TEMPS      : Délai IA non chronométré. Temps de relecture et estimation du gain ou de la perte en attente.
+--------------------------------------------------------------------------------
+#ID        : 009
+DATE       : 2026-11-20
+AUTEUR     : Sabrina
+LOT TP     : L2 — Reprise du travail après L1
+OUTIL      : Codex
+POURQUOI   : Identifier les prérequis locaux pour développer les modèles dbt sur un autre poste.
+DEMANDE    : Sabrina peut-elle réaliser L2 après le L1 de Valérie et doit-elle exécuter les scripts Python ?
+RÉSULTAT   : Explication fournie. Le code L1 et les fichiers source sont disponibles. La première ingestion locale se lance depuis la racine avec make bronze après activation de Python 3.11. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Aucune correction demandée à ce stade.
+VÉRIFICATION : Codex a lu le Makefile, le profil dbt et les chemins de sortie des scripts. Le dossier warehouse est absent et les trois partitions du topic local sont vides. Aucun producteur ni traitement dbt lancé pour ce diagnostic.
+TEMPS      : Délai IA non chronométré. Temps de relecture et estimation du gain ou de la perte à préciser par Sabrina.
+--------------------------------------------------------------------------------
+#ID        : 010
+DATE       : 2026-11-20
+AUTEUR     : Sabrina
+LOT TP     : L2 — Répartition du travail dbt
+OUTIL      : Codex
+POURQUOI   : Identifier les modèles indépendants et ceux à tester ensemble pour travailler à trois.
+DEMANDE    : Peut-on découper L2 en plusieurs PR et pourquoi ?
+RÉSULTAT   : Proposition de deux PR parallèles, sinistres et référentiels, suivies de la table de faits puis des features et des vérifications finales. Répartition proposée à l’équipe, décision en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Aucun retour à ce stade.
+VÉRIFICATION : Codex a consulté la branche active feat/l2-dbt, les sources déclarées, le gabarit stg_sinistres et les critères L2 du contexte de l’équipe.
+TEMPS      : Délai IA non chronométré. Temps de relecture et estimation du gain ou de la perte à préciser par Sabrina.
+--------------------------------------------------------------------------------
+#ID        : 011
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Exercice 1, déclaration des sources Bronze
+OUTIL      : Codex
+POURQUOI   : Identifier le responsable métier, le référent opérationnel et la sensibilité de chaque source utilisée par dbt.
+DEMANDE    : Compléter _sources.yml avec owner, steward et sensibilite, expliquer le travail dans le chat et mettre à jour le journal selon AGENTS.md et README.md. Relance : Sabrina indique ne pas savoir estimer ces durées et demande une estimation à Codex.
+RÉSULTAT   : Les cinq sources Bronze disposent des trois métadonnées. Les quatre contacts fonctionnels de steward ajoutés sont des propositions fictives pour le TP, sur le modèle de steward.sinistres@maa. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Quatre sources de référence avaient un owner et une sensibilité mais aucun steward. Contacts ajoutés pour assures, contrats, prestataires et enquetes. Métadonnées déjà renseignées et champ ingested_at conservés.
+VÉRIFICATION : Codex a relu AGENTS.md, README.md, CONTEXTE.md, le catalogue de gouvernance et la consigne fournie. dbt parse et dbt docs generate réussissent sur une copie de la base locale. Le manifeste contient les trois métadonnées de chacune des cinq sources et le catalogue identifie leurs cinq tables du schéma Bronze.
+TEMPS      : Durée mesurée par Codex pour les deux commandes dbt : 6,82 s. Temps total de réponse IA non mesuré. Estimation de Codex : environ 3 min pour relire les changements et le résultat des vérifications, environ 10 min pour compléter et vérifier le YAML seule. Gain estimé : 7 min de travail actif. Relecture effective et gain réel non mesurés.
+--------------------------------------------------------------------------------
+#ID        : 012
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : Transversal — Ajout d’une instruction d’estimation du temps
+OUTIL      : Codex
+POURQUOI   : Estimer les durées lorsque les membres ne peuvent pas les fournir et utiliser le même calcul dans toute l’équipe.
+DEMANDE    : Ajouter à AGENTS.md un barème commun pour estimer la relecture et le gain ou la perte de temps, et consigner ce changement dans le journal IA.
+RÉSULTAT   : AGENTS.md propose un barème par bloc et un exemple de calcul issu du L2.1. Les règles et le modèle du journal renvoient à ce barème. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : La consigne générale de demander les informations manquantes a été précisée. Pour les durées manquantes, l’assistant applique directement le barème et indique la provenance des estimations.
+VÉRIFICATION : Codex a contrôlé la cohérence entre la règle, le modèle du champ TEMPS et le calcul du L2.1 (10 − 3 = 7 min). Le barème distingue le délai IA du travail actif humain et permet de consigner un gain ou une perte.
+TEMPS      : Délai IA non mesuré. Estimation de l’IA pour une prise en main, un bloc de réalisation coordonné entre deux fichiers (×2) et un bloc de vérification simple (×1). Sans IA : 3 + 8 + 3 = 14 min. Temps actif humain avec IA : 1 + 2 + 1 = 4 min, dont 3 min de relecture. Gain estimé : 10 min. Temps effectif de relecture non mesuré.
+RELANCE 1  : Sabrina demande de poser les questions sur les informations manquantes. Pour les durées, elle veut que le membre choisisse entre sa propre estimation et celle de l’assistant. Si le membre délègue cette estimation, partir du délai de réponse observé et de la longueur du texte remis.
+RÉSULTAT APRÈS RELANCE : Le barème automatique par bloc est remplacé dans AGENTS.md par un barème de lecture à 200 mots par minute, appliqué à la demande du membre. Le calcul du gain prend en compte la lecture, le travail humain complémentaire et le temps d’attente. Le modèle du journal a été aligné. Validation de Sabrina en attente.
+TEMPS DE LA RELANCE : Délai complet de la réponse non mesuré. Temps de lecture et gain ou perte en attente du choix de Sabrina.
+COMPLÉMENT DE TEMPS, RELANCE 1 : Délai du tour mesuré par Codex après coup : 1 min 41 s. Estimation de l’IA : 40 s pour lire la réponse (132 mots), 2 min 30 s pour relire le texte modifié dans l’éditeur (499 mots), 1 min pour formuler la relance. Total estimé : 5 min 51 s en comptant le délai comme temps d’attente.
+RELANCE 2  : Sabrina demande d’inclure la relecture du code et des documents dans VS Code et de tracer chaque aller-retour, y compris une question de compréhension. Elle demande une estimation du temps d’itération pour cette mise à jour.
+RÉSULTAT APRÈS RELANCE 2 : AGENTS.md distingue la lecture du chat (200 mots/min) et la relecture dans l’éditeur (200 mots/min pour la prose, 20 lignes utiles/min pour le code). Une question ou une correction sur le même point reste dans l’entrée existante. Le journal conserve la demande, la réponse et les durées par itération. Validation de Sabrina en attente.
+TEMPS DE LA RELANCE 2 : Délai partiel mesuré par Codex du début du tour jusqu’au calcul avant l’écriture finale : 2 min 15 s. Estimation de l’IA : 40 s pour lire la réponse (environ 122 mots), 2 min 30 s pour relire les consignes et le journal dans l’éditeur (489 mots), 1 min pour formuler la relance. Temps humain estimé : 4 min 10 s. Total estimé à partir du délai observé : 6 min 25 s en supposant qu’il correspond à de l’attente. Les pauses entre les tours et le temps de relecture effectif restent inconnus.
+--------------------------------------------------------------------------------
+#ID        : 013
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Exercice 2, staging Silver
+OUTIL      : Codex
+POURQUOI   : Transformer les données Bronze en cinq vues Silver typées, documentées et testées, en gardant la trace des événements rejetés.
+DEMANDE    : Mettre en place stg_sinistres avec parsing JSON, typage, correction des montants à virgule, normalisation des types, déduplication et motif_rejet. Ajouter stg_assures, stg_contrats, stg_prestataires et stg_enquetes.
+RÉSULTAT   : Cinq vues Silver implémentées sur feat/l2-dbt. Le dernier événement par id_sinistre conserve sa provenance. Les événements sans identifiant restent présents individuellement. Les quatre vues CSV utilisent le dernier export enregistré, y compris si cet export est vide. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Le gabarit stg_sinistres a été remplacé par le parsing et les conversions. Chaque ligne retenue reçoit le premier motif applicable, ou NULL si elle est valide. Le registre existant bronze.ingestion_batches est déclaré comme source technique dbt, avec une proposition de responsable et de référent. Il évite de mélanger les versions d’un export.
+VÉRIFICATION : Codex a relu AGENTS.md, README.md, le schéma Bronze, le générateur et les en-têtes CSV. Sur une copie locale, dbt build --profiles-dir . --select path:models/staging réussit (5 vues, 10 tests de données, 2 tests unitaires). dbt docs generate réussit et les dépendances des sources sont présentes. Contrôles sur l’historique : 12 080 événements Bronze, 12 000 identifiants en Silver sans perte d’identifiant, 11 883 valides et 117 lignes conservées avec un motif de rejet. Les 30 montants à virgule et les 3 types COLLISION sont normalisés. Aucun enregistrement d’assuré ou d’enquête lu dans la conversation.
+TEMPS      : Durée interne du build mesurée par dbt : 0,95 s. Durée du tour initial relevée dans l’historique Codex : 4 min 40 s. Sabrina indique 10 min au total pour lire et comprendre le code dans VS Code et la réponse de l’IA dans le chat. Temps sans IA et gain ou perte non renseignés.
+RELANCE 1  : Sabrina demande de consigner ces 10 min ensemble. La durée a été reportée dans le champ TEMPS.
+TEMPS DE LA RELANCE : 44 s observées du début du tour jusqu’au relevé avant l’écriture.
+--------------------------------------------------------------------------------
+#ID        : 014
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Exercice 3, marts Gold
+OUTIL      : Codex
+POURQUOI   : Construire le schéma en étoile et vérifier que chaque sinistre reste traçable et compté une seule fois.
+DEMANDE    : Créer fct_sinistres au grain d’un sinistre valide, dim_assure, dim_contrat, dim_prestataire, dim_date et la quarantaine sinistres_rejets.
+RÉSULTAT   : Les six tables Gold sont implémentées sur feat/l2-dbt. Le kit donne 11 883 lignes distinctes dans fct_sinistres et 117 lignes motivées dans la quarantaine. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Les clés assuré et contrat sont pseudonymisées avec la macro existante. Les identifiants directs et le texte libre restent hors des tables Gold. Les jointures conservent les faits valides même si un référentiel manque et laissent sa clé à NULL. dim_date couvre les deux dates des faits. Les rejets gardent leur provenance Bronze.
+VÉRIFICATION : Codex a relu les pages 4 et 7 du cahier de TP. Sur une copie locale, dbt build --profiles-dir . valide 11 modèles et 31 tests, puis dbt docs generate produit le catalogue. Le test repartition_sinistres_gold compare toutes les occurrences de Silver à celles des faits et des rejets, avec leur motif. Les jointures aux quatre dimensions, dont les deux rôles de dates, conservent les 11 883 sinistres. Une deuxième copie avec un contrat dupliqué fait échouer le test pour les 3 occurrences ajoutées par la jointure. Le sel de test est pris en compte et le schéma Gold a été vérifié pour les identifiants directs.
+TEMPS      : Durée interne du build mesurée par dbt : 2,01 s. Durée du tour initial relevée dans l’historique Codex : 5 min 12 s (relevé partiel avant l’écriture : 4 min 43 s). Sabrina indique 15 min au total pour lire et comprendre l’étape Gold, réponse du chat et changements dans VS Code compris. Temps sans IA et gain ou perte non renseignés.
+RELANCE 1  : Sabrina indique 15 min de lecture et de compréhension. La durée a été reportée dans le champ TEMPS.
+TEMPS DE LA RELANCE : 22 s observées du début du tour jusqu’au relevé avant l’écriture.
+--------------------------------------------------------------------------------
+#ID        : 015
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Exercice 4, variables ML
+OUTIL      : Codex
+POURQUOI   : Préparer les variables disponibles à la déclaration, distinguer les conclusions d’enquête et réserver l’âge, la zone et le sexe à l’audit.
+DEMANDE    : Créer ml_features_sinistres avec les variables explicatives, le label et les colonnes _audit_age, _audit_zone, _audit_sexe.
+RÉSULTAT   : Une ligne par sinistre Gold. Label 1 pour fraude confirmée, 0 pour sinistre légitime et NULL quand aucune conclusion reconnue ne permet de trancher. La vue ml_features_sinistres_score projette explicitement dix variables de déclaration pour le futur score. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Une jointure gauche conserve les dossiers sans enquête. La vue score exclut le label, les attributs d’audit, l’identifiant du dossier et la date de suivi. Le premier build a signalé un nombre de colonnes différent entre les lignes attendues du test unitaire. Les champs attendus ont été uniformisés et le build a réussi.
+VÉRIFICATION : Codex a vérifié le cahier de TP et le schéma du dépôt. Sur une copie locale, dbt build --profiles-dir . valide 13 modèles et 37 tests. dbt docs generate produit le catalogue. Le test de grain préserve les 11 883 identifiants Gold. Les vérifications agrégées donnent 346 labels à 1, 2 470 labels à 0 et 9 067 labels NULL. Les 9 067 dossiers sans enquête ont tous un label NULL. DESCRIBE ml.ml_features_sinistres_score confirme la projection de dix variables. L’ajout volontaire de _audit_age dans une seconde copie fait échouer le test d’exclusion. Aucune ligne personnelle ou d’enquête n’a été affichée.
+TEMPS      : Durée interne du build mesurée par dbt : 2,45 s. Durée du tour initial relevée dans l’historique Codex : 4 min 26 s (relevé partiel avant l’écriture : 3 min 59 s). Estimation de lecture et de compréhension retenue à la demande de Sabrina : 10 min au total, pour le code dans VS Code et l’explication dans le chat. Temps sans IA et gain ou perte non renseignés.
+RELANCE 1  : Sabrina demande à quoi sert ml_features_sinistres.
+RÉPONSE À LA RELANCE : Codex a relu le modèle SQL, la vue score et le gabarit d’entraînement. La table rassemble par dossier les données de déclaration qui servent à apprendre, la conclusion d’enquête comme cible quand elle est connue et les attributs réservés à l’audit. La vue score sélectionne les seules variables explicatives.
+TEMPS DE LA RELANCE : 43 s pour le tour d’explication, relevées dans l’historique Codex (relevé partiel avant l’écriture : 25 s). Sa lecture est comprise dans les 10 min globales.
+RELANCE 2  : Sabrina confirme que sa question de compréhension doit être consignée et demande de retenir 10 min pour la lecture et la compréhension. Le champ TEMPS est complété.
+TEMPS DE LA RELANCE 2 : 29 s observées du début du tour jusqu’au relevé avant l’écriture.
+--------------------------------------------------------------------------------
+#ID        : 016
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Exercice 5, validation du build dbt
+OUTIL      : Codex
+POURQUOI   : Valider le pipeline L2 de bout en bout et conserver les preuves pour la démonstration.
+DEMANDE    : Lancer le build dbt complet et vérifier qu’il passe au vert.
+RÉSULTAT   : Sur la copie locale du commit c3704b5 de feat/l2-dbt, dbt build --profiles-dir . valide 13 modèles et 37 tests (PASS=50, WARN=0, ERROR=0, SKIP=0). Les preuves locales sont dans validation-l2 du dossier Codex MMA, avec la sortie du build et la documentation dbt HTML autonome. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Le premier contrôle automatisé des preuves lisait run_results.json après dbt docs generate, qui réécrit ce fichier. Le contrôle final relève les résultats juste après dbt build, puis génère le catalogue. Le build lui-même a réussi à chaque lancement.
+VÉRIFICATION : Codex a exécuté dbt build --profiles-dir . puis dbt docs generate --profiles-dir . --static depuis dbt/maa sur une copie de la base historique, sans nouvelle ingestion. Comptages confirmés : 12 080 événements Bronze, 12 000 identifiants Silver, 11 883 sinistres Gold distincts, 117 rejets et 9 067 labels inconnus. Le manifeste et le catalogue contiennent les dépendances Bronze, Silver, Gold et ML attendues. La projection de score ne contient aucun champ d’audit ni label. Le commit testé correspond à la branche GitHub.
+TEMPS      : Durées mesurées des commandes : dbt build 5,79 s et dbt docs generate 4,23 s. Durée du tour initial relevée dans l’historique Codex : 3 min 35 s (relevé partiel avant l’écriture : 3 min 12 s). Vérification humaine estimée par Codex : 3 min, dont 40 s pour le chat (103 mots), 40 s pour les résultats et comptages, puis 1 min 40 s pour parcourir le graphe dbt. Temps estimé sans IA : 10 min (2 min pour préparer la copie, 3 min pour lancer le build et vérifier les comptages, 3 min pour générer et contrôler le graphe, 2 min pour conserver les preuves).
+RELANCE 1  : Sabrina demande à Codex d’estimer le temps de vérification. Le calcul et ses hypothèses figurent dans le champ TEMPS.
+TEMPS DE LA RELANCE : 1 min 9 s observées du début du tour jusqu’au calcul. Pour le total avec IA, ajout estimé de 20 s pour formuler les demandes et 30 s pour lire la réponse à la relance. Avec les deux délais observés comptés comme temps d’attente, durée totale estimée de 8 min 34 s à ce stade, soit environ 1 min de gain. Temps effectif de vérification non mesuré.
+--------------------------------------------------------------------------------
+#ID        : 017
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Critères de fin et réflexion KISS / fan-out
+OUTIL      : Codex
+POURQUOI   : Vérifier les critères de fin du lot et préparer une réponse que Sabrina rédige avec l’assistant.
+DEMANDE    : Vérifier les comptages et le graphe dbt, puis préparer la réflexion sur la CTE et le fan-out en gardant la trace de la démarche.
+RÉSULTAT   : Brouillon créé dans docs/reflexion-l2.md avec les critères et les preuves. Les réponses aux deux questions restent à rédiger avec Sabrina.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : L’historique de stg_sinistres montre QUALIFY dès le premier commit du staging. Le brouillon invite à expliquer la CTE évitée. La tentative d’ouvrir l’HTML local dans le navigateur intégré a été bloquée, donc l’affichage reste à contrôler visuellement.
+VÉRIFICATION : Codex a relu la page 4 du cahier de TP, les preuves du build complet (entrée 016), le manifeste et les tests. Les fichiers dbt sont identiques entre c3704b5 et 91cac51. Les dépendances attendues figurent dans l’HTML autonome. Le résultat du test sur un contrat dupliqué confirme un échec avec 3 occurrences en trop.
+TEMPS      : Délai partiel du tour jusqu’au relevé avant l’écriture : 2 min 0 s. Durées de lecture et de rédaction à estimer avec Sabrina.
+RELANCE 1  : Sabrina poursuit la réflexion L2 et demande une explication du classement, du filtre QUALIFY et du fan-out.
+RÉSULTAT DE LA RELANCE : Les réponses ont été mises en forme au fil des échanges avec Sabrina dans docs/reflexion-l2.md. Le choix KISS porte sur une CTE de classement évitée. La réponse sur le fan-out s’appuie sur le test dbt et l’essai sur une copie. Codex a expliqué les deux mécanismes avec des exemples construits. Relecture de Sabrina en attente.
+TEMPS DE LA RELANCE : 10 min 9 s observées du début du tour jusqu’au relevé avant l’écriture. Temps de lecture non communiqué.
+RELANCE 2  : Sabrina demande si les cinq étapes, les critères de fin et la réflexion du L2 sont terminés.
+RÉSULTAT DE LA RELANCE 2 : Codex a vérifié les modèles et les métadonnées sur b3ea59d, sans écart dans dbt/maa par rapport au commit testé c3704b5. Les 13 modèles et 37 tests passent, les comptages donnent 11 883 faits et 117 rejets et la réflexion est rédigée. Les dépendances du graphe dbt sont vérifiées dans le fichier généré. La lisibilité de son rendu à l’écran reste à confirmer.
+TEMPS DE LA RELANCE 2 : 48 s observées du début du tour jusqu’au relevé avant l’écriture. Temps de lecture non communiqué.
+RELANCE 3  : Sabrina demande où se trouve le bouton du graphe dans la documentation dbt.
+RÉSULTAT DE LA RELANCE 3 : Codex a relu l’aide intégrée et le libellé du bouton dans dbt-docs.html. L’icône bleue en bas à droite affiche l’infobulle View Lineage Graph et ouvre le graphe. Le rendu du graphe n’a pas été vérifié visuellement lors de cette relance.
+TEMPS DE LA RELANCE 3 : 28 s observées du début du tour jusqu’au relevé avant l’écriture. Temps de lecture non communiqué.
+--------------------------------------------------------------------------------
+#ID        : 018
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Passation de l’équipe à distance et PR
+OUTIL      : Codex
+POURQUOI   : L’équipe travaille à distance aujourd’hui. Les membres avancent séparément et ne peuvent pas toujours expliquer leurs travaux en direct. La passation doit permettre de comprendre le L2 et de reprendre le TP de façon autonome.
+DEMANDE    : Ajouter la règle de passation en distanciel à AGENTS.md, rédiger une fiche de reprise avec les explications, les commandes de test et un prompt pour la suite, pousser feat/l2-dbt, ouvrir la PR et fournir un message que Sabrina transmettra sur Teams.
+RÉSULTAT   : Sabrina a validé le L2 et autorisé sa publication. La règle de passation et docs/suivi-equipe-l2.md sont préparées. Publication de la PR en cours.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Le format de la séance se demande lorsqu’il manque pour une passation. Pour cette séance, le distanciel était déjà précisé. La procédure distingue la réutilisation d’une base Bronze et l’ingestion d’un historique sur un clone neuf.
+VÉRIFICATION : Codex a relu les consignes, le cahier de TP et le Makefile. Sur une copie neuve, le chargement fichier des CSV et de l’historique, dbt build et dbt docs generate --static réussissent. Résultat : 13 modèles et 37 tests passent, 11 883 faits et 117 rejets. La recherche d’issues du dépôt n’a trouvé aucune issue à référencer pour le L2. La cible GitHub est main.
+TEMPS      : Durée totale du tour en cours. Temps de lecture et estimation du gain ou de la perte non communiqués.
 --------------------------------------------------------------------------------
