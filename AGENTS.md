@@ -34,12 +34,18 @@ L’équipe construit un système d’aide à la revue des sinistres auto et hab
 - **Assistant documentaire.** Vérifier les droits lors de la recherche des passages et l’appui de chaque réponse sur une source autorisée. En l’absence de passage pertinent, prévoir l’abstention.
 - **Travail à trois.** Distinguer une exigence du cours, une proposition et une décision prise par l’équipe. Conserver les contributions existantes. Documenter une décision partagée avec sa justification pour qu’un autre membre puisse la reprendre.
 
+## Passation d’équipe à distance
+
+- Quand une fin d’exercice, une PR ou une reprise par l’équipe se prépare et que le format de la séance est inconnu, demander au membre si l’équipe travaille à distance. Utiliser le contexte déjà communiqué et le noter dans le journal IA lorsqu’il explique la passation.
+- Si l’équipe travaille à distance, préparer à la fin de l’exercice une fiche `docs/suivi-equipe-<lot>.md` qui permet aux autres membres de reprendre en une lecture. Y indiquer le contexte, la branche, les travaux réalisés, les choix et résultats vérifiés, les prérequis, les commandes à exécuter avec leurs résultats attendus, la suite du lot et un prompt de reprise si utile.
+- À l’ouverture ou à la mise à jour de la PR, inclure le lien de la fiche et les commandes de test dans la description. Remettre au membre un message Teams prêt à copier avec le lien de la PR, celui de la fiche et les points à vérifier.
+
 ## Journal obligatoire à chaque appel à une IA
 
 1. À chaque demande et à chaque relance, mettre à jour `docs/USAGE-IA.TXT`. Sur le même sujet, consigner chaque aller-retour dans l’entrée existante, y compris une question de compréhension ou une demande d’explication. Pour chaque itération, indiquer la question, la réponse ou la correction et les durées disponibles. Pour un nouvel objectif, attribuer le prochain identifiant disponible.
 2. Renseigner tous les champs du modèle : ID, date, auteur, lot TP, outil, pourquoi, demande, résultat, refus ou correction, vérification et temps. Identifier le membre qui a réellement fait la demande.
 3. Regrouper les questions sur les informations manquantes et compléter l’entrée dès le retour du membre. Pour les durées manquantes, proposer au membre de les estimer lui-même ou de demander une estimation à l’assistant. Laisser ces durées en attente jusqu’à sa réponse. Une validation en attente reste indiquée comme telle.
-est4. Conserver toute la traçabilité : demandes initiales, relances, corrections, refus, vérifications et validations. Compléter les entrées sans effacer leur historique ; ajouter à la suite du résultat la création effective de la PR et son numéro selon la règle Git ci-dessus. Pour le résultat final, reprendre le statut du modèle correspondant à la décision exprimée. Pour la vérification, préciser ce qui a effectivement été relu, testé ou comparé, et par qui.
+4. Conserver toute la traçabilité : demandes initiales, relances, corrections, refus, vérifications et validations. Compléter les entrées sans effacer leur historique ; ajouter à la suite du résultat la création effective de la PR et son numéro selon la règle Git ci-dessus. Pour le résultat final, reprendre le statut du modèle correspondant à la décision exprimée. Pour la vérification, préciser ce qui a effectivement été relu, testé ou comparé, et par qui.
 5. Limiter le champ TEMPS à la tâche concernée par l’usage de l’IA. Distinguer le délai de réponse, la lecture du chat, la relecture des changements dans l’éditeur, le reste du travail humain, le temps sans IA et le gain ou la perte. Préciser la provenance de chaque durée et prendre en compte toute précision ultérieure du membre en gardant sa trace.
 6. Quand l’assistant ne peut pas éditer le dépôt, fournir l’entrée à reporter dans le journal et demander au membre de la reporter.
 

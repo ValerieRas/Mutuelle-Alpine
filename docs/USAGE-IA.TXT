@@ -278,3 +278,15 @@ RELANCE 3  : Sabrina demande où se trouve le bouton du graphe dans la documenta
 RÉSULTAT DE LA RELANCE 3 : Codex a relu l’aide intégrée et le libellé du bouton dans dbt-docs.html. L’icône bleue en bas à droite affiche l’infobulle View Lineage Graph et ouvre le graphe. Le rendu du graphe n’a pas été vérifié visuellement lors de cette relance.
 TEMPS DE LA RELANCE 3 : 28 s observées du début du tour jusqu’au relevé avant l’écriture. Temps de lecture non communiqué.
 --------------------------------------------------------------------------------
+#ID        : 018
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Passation de l’équipe à distance et PR
+OUTIL      : Codex
+POURQUOI   : L’équipe travaille à distance aujourd’hui. Les membres avancent séparément et ne peuvent pas toujours expliquer leurs travaux en direct. La passation doit permettre de comprendre le L2 et de reprendre le TP de façon autonome.
+DEMANDE    : Ajouter la règle de passation en distanciel à AGENTS.md, rédiger une fiche de reprise avec les explications, les commandes de test et un prompt pour la suite, pousser feat/l2-dbt, ouvrir la PR et fournir un message que Sabrina transmettra sur Teams.
+RÉSULTAT   : Sabrina a validé le L2 et autorisé sa publication. La règle de passation et docs/suivi-equipe-l2.md sont préparées. Publication de la PR en cours.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Le format de la séance se demande lorsqu’il manque pour une passation. Pour cette séance, le distanciel était déjà précisé. La procédure distingue la réutilisation d’une base Bronze et l’ingestion d’un historique sur un clone neuf.
+VÉRIFICATION : Codex a relu les consignes, le cahier de TP et le Makefile. Sur une copie neuve, le chargement fichier des CSV et de l’historique, dbt build et dbt docs generate --static réussissent. Résultat : 13 modèles et 37 tests passent, 11 883 faits et 117 rejets. La recherche d’issues du dépôt n’a trouvé aucune issue à référencer pour le L2. La cible GitHub est main.
+TEMPS      : Durée totale du tour en cours. Temps de lecture et estimation du gain ou de la perte non communiqués.
+--------------------------------------------------------------------------------
