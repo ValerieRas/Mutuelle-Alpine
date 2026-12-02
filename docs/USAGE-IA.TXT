@@ -461,3 +461,19 @@ RELANCE 3  : Sabrina demande de retirer le bloc « Message Teams » de la fiche 
 RÉSULTAT DE LA RELANCE 3 : Bloc retiré de docs/suivi/handoff-issue-8.md et du diff de résolution proposé pour la PR #11.
 TEMPS DE LA RELANCE 3 : Délai de réponse non mesuré. Temps humain non communiqué.
 --------------------------------------------------------------------------------
+#ID        : 029
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Journal de la journée en autonomie et démonstration du 14/01/2027
+OUTIL      : Codex
+POURQUOI   : Reprendre le dépôt après les fusions du jour et réunir les preuves demandées par la feuille de route.
+DEMANDE    : Examiner le dépôt, vérifier le pipeline L2 et préparer une PR avec la fiche de la journée, la sortie dbt et le journal d’usage de l’IA.
+RÉSULTAT   : Fiche de passation actualisée avec les commits de départ et de vérification, le schéma en étoile, les contrôles SQL, un rejet justifié et le déroulé de la démo. Correctif dbt et description de PR préparés. Relecture de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Le build vert de la PR #7 a été traité comme une preuve historique. Sur main, le contrat de fct_sinistres produisait un INSERT avec offset sans guillemets. La macro ajoutée reprend le comportement de dbt qui applique quote: true et conserve le contrat, les noms et les types Gold. Le contrôle ciblé sur fct_sinistres seul a construit la table mais a aussi sélectionné un test qui dépend de la table ML absente à ce stade. Le build complet a vérifié la chaîne dans son ordre normal.
+VÉRIFICATION : Codex a reproduit la première erreur sur df56613, puis obtenu PASS=50 WARN=0 ERROR=0 SKIP=0 sur une nouvelle copie de la base historique, avec 14 tests d’ingestion réussis. Le contrat refuse le renommage volontaire d’une colonne sur une autre copie. Les requêtes agrégées donnent 12 080 événements, 12 000 identifiants Silver, 11 883 faits uniques et 117 rejets. Les 9 067 dossiers sans enquête ont tous un label NULL et les dix colonnes de score excluent le label et les attributs d’audit. Le contrôle des fiches modifiées passe. Aucun enregistrement personnel ou d’enquête n’a été affiché.
+TEMPS      : Délai IA, temps de lecture du chat et de relecture dans l’éditeur, autres vérifications humaines et temps sans IA non mesurés. Gain ou perte à renseigner par Sabrina ou à estimer à sa demande. Le build réussi a mesuré 18,80 s pour l’exécution des modèles et tests.
+RELANCE 1  : Sabrina demande un journal de bord Markdown dans un dossier journal, à la suite du travail déjà réalisé, avec les preuves et le rendu attendu.
+RÉSULTAT DE LA RELANCE 1 : docs/journal/2026-12-02.md reprend chaque étape de la feuille de route sur la branche locale feature/journal-l2-02-12. Le journal contient le schéma en étoile, les résultats vérifiés et les liens vers la sortie dbt et la fiche de passation.
+VÉRIFICATION DE LA RELANCE 1 : Codex a contrôlé les liens du Markdown et exécuté les deux requêtes du journal sur la copie validée. Elles retournent 9 067 dossiers sans enquête et zéro label attribué, puis dix colonnes de score et zéro attribut réservé.
+TEMPS DE LA RELANCE 1 : Délai de réponse et temps humain non mesurés. Gain ou perte à renseigner par Sabrina ou à estimer à sa demande.
+--------------------------------------------------------------------------------
