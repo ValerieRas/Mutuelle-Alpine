@@ -5,7 +5,7 @@ Membres : BADIN-LÉGER Maxence, RASOLOFOARISON Valérie et Hammadi Sabrina
 ================================================================================
 RÈGLES
 - Une entrée par usage significatif (pas chaque autocomplétion).
-- À chaque appel à une IA, créer ou compléter une entrée selon AGENTS.md. Sur le même sujet, noter chaque question de compréhension, réponse ou correction avec ses durées dans l’entrée existante. Demander les informations manquantes et laisser le membre choisir qui estime les durées.
+- Suivre .agents/skills/ai-usage-log/SKILL.md pour les demandes, les relances, les durées et les références de PR.
 - Être honnête : un journal qui ne mentionne aucun refus ni aucune correction n'est pas crédible.
 - Ne JAMAIS coller de données personnelles (même fictives de bronze.assures) dans un outil d'IA externe.
 
@@ -389,4 +389,75 @@ CE QUI A ÉTÉ CORRIGÉ : La première version de la PR #12 changeait uniquement
 RÉSULTAT   : Les entrées 021 à 024 couvrent successivement le catalogue, la gouvernance, la lignée avec le contrat dbt, puis Marquez. Leur rédaction précise notamment pourquoi le build ciblé a été relancé et comment la réception du job de démonstration a été vérifiée.
 VÉRIFICATION : Contrôle de l’ordre des entrées réelles de 001 à 025 en excluant l’exemple du gabarit, puis contrôle du diff avec git diff --check.
 TEMPS      : Durée de la réécriture non mesurée.
+--------------------------------------------------------------------------------
+#ID        : 026
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : Transversal — Issue #8, modèle de fiche de suivi
+OUTIL      : Codex
+POURQUOI   : Donner à l’équipe un format commun de suivi et réparer la fiche L2 qui sert d’exemple.
+DEMANDE    : Commencer par le modèle de fiche et les liens cassés du L2, conserver les fiches dans docs/suivi/ et soumettre le diff à une relecture humaine avant tout commit ou push.
+RÉSULTAT   : Modèle préparé dans docs/suivi/modele-fiche-suivi.md. La fiche L2 conserve son emplacement. Les changements sont soumis à la relecture de Sabrina.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Cinq liens relatifs cassés après le déplacement de la fiche L2 et l’ancien chemin dans le prompt de reprise ont été corrigés. Le modèle garde le lien de la PR facultatif avant publication.
+VÉRIFICATION : Codex a relu l’issue #8 et vérifié que les liens internes de la fiche L2 et du modèle pointent vers des fichiers présents. Le diff est limité à la documentation du suivi et au journal.
+TEMPS      : Délai partiel du tour jusqu’au relevé avant l’écriture : 1 min 55 s. Durées de relecture et gain ou perte non communiqués.
+RELANCE 1  : Sabrina demande qui a créé docs/INSTALL.md et si le cahier de TP exigeait ce fichier.
+RÉSULTAT DE LA RELANCE 1 : Le guide figure dans le kit officiel dès le commit 33afb22 (Laudroid). Valérie l’a importé avec le kit dans le commit f4ef9f9 de la PR #1. Le fichier est identique à l’original. Le cahier demande une installation fonctionnelle au L0 et des commandes de lancement dans le README final. Le guide est fourni comme aide.
+VÉRIFICATION DE LA RELANCE 1 : Codex a consulté les deux historiques Git, comparé l’identifiant Git des contenus et relu le cahier de TP, notamment les pages 3, 6 et 7. La correction de la fiche L2 porte sur le chemin du lien vers le guide.
+TEMPS DE LA RELANCE 1 : Délai de réponse non mesuré. Temps de lecture et gain ou perte non communiqués.
+RELANCE 2  : Sabrina précise que sa question sur INSTALL.md sert à organiser les documents et les exercices sous docs/.
+RÉSULTAT DE LA RELANCE 2 : Codex propose docs/exercices/l<n>/ pour les réponses et preuves par lot dont le chemin est libre, avec docs/suivi/ pour les fiches de passation. Le guide partagé et les fichiers dont le chemin est imposé restent à la racine de docs/. Proposition à relire avant déplacement.
+VÉRIFICATION DE LA RELANCE 2 : Codex a inventorié les documents existants et relu les chemins prescrits dans le cahier de TP. Le journal est la seule modification de cette relance.
+TEMPS DE LA RELANCE 2 : Délai de réponse non mesuré. Temps de lecture et gain ou perte non communiqués.
+RELANCE 3  : Sabrina demande de vérifier les emplacements du TP, puis valide le rangement des exercices par lot et demande un guide distinct relié depuis AGENTS.md.
+RÉSULTAT DE LA RELANCE 3 : Le guide docs/organisation-des-docs.md décrit les catégories et les chemins prioritaires du cours. Les documents de L1 et L2 sont rangés dans docs/exercices/l1/ et docs/exercices/l2/. AGENTS.md et le README renvoient au guide. La fiche de suivi et la réflexion L2 pointent vers leurs nouvelles destinations. Relecture humaine en attente.
+VÉRIFICATION DE LA RELANCE 3 : Les chemins des livrables ont été relus dans le cahier de TP. Les fichiers d’architecture, de succès et le journal ont conservé leur emplacement. Le guide précise qu’un fichier demandé directement dans docs/ se dépose à cet emplacement.
+TEMPS DE LA RELANCE 3 : Délai partiel depuis le premier relevé du tour jusqu’à la préparation des modifications : 1 min 5 s. Temps de lecture et gain ou perte non communiqués.
+RELANCE 4  : Sabrina demande des noms anglais pour les dossiers et fichiers dont le nom est libre.
+RÉSULTAT DE LA RELANCE 4 : Les exercices passent dans docs/exercises/ et leurs noms, ceux du guide et des fiches de reprise passent en anglais. Le guide de structure précise cette convention. Le dossier docs/suivi/ conserve le nom convenu et les fichiers demandés par le TP gardent leur chemin.
+VÉRIFICATION DE LA RELANCE 4 : Codex a recherché les références aux anciens noms et adapté le README, AGENTS.md et les liens entre les documents. Le texte des exercices est conservé.
+TEMPS DE LA RELANCE 4 : Délai partiel depuis le premier relevé du tour jusqu’à la préparation des modifications : 0 min 33 s. Temps de lecture et gain ou perte non communiqués.
+RELANCE 5  : Sabrina relève que le modèle réutilisable et les fiches de suivi sont dans le même dossier.
+RÉSULTAT DE LA RELANCE 5 : Le modèle passe dans docs/templates/handoff-template.md. Les fiches de passation sont rangées dans docs/suivi/. Le guide explique où trouver chacun.
+VÉRIFICATION DE LA RELANCE 5 : Le guide référence le modèle au nouvel emplacement. Le modèle renvoie à la fiche L2 et indique où le copier pour créer une nouvelle fiche.
+TEMPS DE LA RELANCE 5 : Délai partiel depuis le premier relevé du tour jusqu’à la préparation des modifications : 0 min 23 s. Temps de lecture et gain ou perte non communiqués.
+--------------------------------------------------------------------------------
+#ID        : 027
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : Transversal — Issue #8, skills d’équipe
+OUTIL      : Codex
+POURQUOI   : Donner une procédure commune aux membres pour la passation, le journal IA et la publication GitHub.
+DEMANDE    : Poursuivre l’issue #8 à l’étape de rédaction des trois skills.
+RÉSULTAT   : Passation, Journal IA et Publication GitHub sont préparés dans .agents/skills/. Une fiche de reprise de l’issue est créée dans docs/suivi/. Relecture humaine en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Une validation de contenu seule ne suffit pas pour publier. Chaque nouveau diff exige une relecture explicite. Une demande limitée à la description d’une PR préserve les fichiers du dépôt.
+VÉRIFICATION : Codex a relu l’issue #8, les règles, le modèle et le format du journal. Dans un clone local neuf avec le diff appliqué, le validateur de skills a accepté les trois fichiers et le diagnostic Codex les a détectés. Les 45 liens internes contrôlés sont valides. Les scénarios réels à deux membres restent à réaliser.
+TEMPS      : Délai partiel depuis le premier relevé du tour jusqu’à la préparation des modifications : 2 min 25 s. Temps de lecture et gain ou perte non communiqués.
+RELANCE 1  : Sabrina demande si l’issue #8 est terminée après la rédaction des skills.
+RÉSULTAT DE LA RELANCE 1 : Les étapes 1 et 2 sont préparées localement. Il reste à réorganiser AGENTS.md, ajouter le contrôle GitHub Actions et tester les trois scénarios avec un deuxième membre. Le diff attend une relecture humaine avant commit ou push.
+VÉRIFICATION DE LA RELANCE 1 : Codex a relu l’ordre de mise en œuvre de l’issue GitHub et vérifié les fichiers présents et l’état Git local.
+TEMPS DE LA RELANCE 1 : Délai de réponse non mesuré. Temps de lecture et gain ou perte non communiqués.
+--------------------------------------------------------------------------------
+#ID        : 028
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : Transversal — Issue #8, règles et validation
+OUTIL      : Codex
+POURQUOI   : Finaliser les procédures communes et vérifier que les fiches de passation sont exploitables.
+DEMANDE    : Terminer les dernières étapes de l’issue #8, dont AGENTS.md, le workflow et les tests.
+RÉSULTAT   : AGENTS.md renvoie aux trois skills. Le workflow vérifie les fiches ajoutées ou modifiées dans les PR. La fiche de suivi de l’issue prépare les trois scénarios de relecture à deux. Relecture humaine et publication en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : La validation du diff avant tout commit ou push est la règle commune. Une demande limitée à la description d’une PR préserve les fichiers du dépôt. Le lien de PR reste facultatif pour une fiche initiale.
+VÉRIFICATION : L’issue #8 et la documentation GitHub Actions ont été relues. Le contrôle a validé les deux fiches sous Python 3.11 et a distingué rubrique manquante, champ manquant, lien cassé et ancre introuvable dans un clone de test. Les 14 tests d’ingestion passent. Trois parcours ont été simulés localement, dont une modification du seul corps à partir d’une copie des métadonnées de la PR #10. La comparaison par deux membres et le premier run GitHub restent en attente.
+TEMPS      : Délai partiel depuis le premier relevé du tour jusqu’à la préparation des modifications : 3 min 48 s. Temps de lecture et gain ou perte non communiqués.
+RELANCE 1  : Sabrina demande un exemple à tester dans une nouvelle conversation et confirme avoir approuvé le test de reprise du L2 sans PR.
+RÉSULTAT DE LA RELANCE 1 : Sabrina valide le scénario de passation en lecture seule. La demande consistait à retrouver la fiche L2 et à identifier les prérequis, les commandes, les résultats attendus et le point de départ du L3.
+VÉRIFICATION DE LA RELANCE 1 : Validation du test communiquée par Sabrina après son essai dans une nouvelle conversation Codex.
+TEMPS DE LA RELANCE 1 : Durée du test, temps de lecture et gain ou perte non communiqués.
+RELANCE 2  : Sabrina demande d’ouvrir la PR de l’issue #8 à partir de la branche déjà publiée.
+RÉSULTAT DE LA RELANCE 2 : PR créée : #11 (https://github.com/ValerieRas/Mutuelle-Alpine/pull/11). Elle vise main et référence l’issue avec Refs #8. La fiche de passation a été complétée localement pour relecture.
+VÉRIFICATION DE LA RELANCE 2 : Codex a contrôlé la branche de tête, la cible, la description et le lien depuis l’issue. Le contrôle local passe sur les deux fiches. GitHub signale un conflit avec main et aucun run n’est visible. Une fusion à blanc confirme que le conflit porte uniquement sur docs/USAGE-IA.TXT.
+TEMPS DE LA RELANCE 2 : Délai partiel depuis le relevé après ouverture jusqu’à la préparation de la note : 1 min 54 s. Temps humain non communiqué.
+RELANCE 3  : Sabrina demande de retirer le bloc « Message Teams » de la fiche de suivi de l’issue #8.
+RÉSULTAT DE LA RELANCE 3 : Bloc retiré de docs/suivi/handoff-issue-8.md et du diff de résolution proposé pour la PR #11.
+TEMPS DE LA RELANCE 3 : Délai de réponse non mesuré. Temps humain non communiqué.
 --------------------------------------------------------------------------------
