@@ -166,3 +166,15 @@ CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Aucun retour à ce stade.
 VÉRIFICATION : Codex a consulté la branche active feat/l2-dbt, les sources déclarées, le gabarit stg_sinistres et les critères L2 du contexte de l’équipe.
 TEMPS      : Délai IA non chronométré. Temps de relecture et estimation du gain ou de la perte à préciser par Sabrina.
 --------------------------------------------------------------------------------
+#ID        : 011
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Exercice 1, déclaration des sources Bronze
+OUTIL      : Codex
+POURQUOI   : Identifier le responsable métier, le référent opérationnel et la sensibilité de chaque source utilisée par dbt.
+DEMANDE    : Compléter _sources.yml avec owner, steward et sensibilite, expliquer le travail dans le chat et mettre à jour le journal selon AGENTS.md et README.md. Relance : Sabrina indique ne pas savoir estimer ces durées et demande une estimation à Codex.
+RÉSULTAT   : Les cinq sources Bronze disposent des trois métadonnées. Les quatre contacts fonctionnels de steward ajoutés sont des propositions fictives pour le TP, sur le modèle de steward.sinistres@maa. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Quatre sources de référence avaient un owner et une sensibilité mais aucun steward. Contacts ajoutés pour assures, contrats, prestataires et enquetes. Métadonnées déjà renseignées et champ ingested_at conservés.
+VÉRIFICATION : Codex a relu AGENTS.md, README.md, CONTEXTE.md, le catalogue de gouvernance et la consigne fournie. dbt parse et dbt docs generate réussissent sur une copie de la base locale. Le manifeste contient les trois métadonnées de chacune des cinq sources et le catalogue identifie leurs cinq tables du schéma Bronze.
+TEMPS      : Durée mesurée par Codex pour les deux commandes dbt : 6,82 s. Temps total de réponse IA non mesuré. Estimation de Codex : environ 3 min pour relire les changements et le résultat des vérifications, environ 10 min pour compléter et vérifier le YAML seule. Gain estimé : 7 min de travail actif. Relecture effective et gain réel non mesurés.
+--------------------------------------------------------------------------------
