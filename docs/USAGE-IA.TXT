@@ -5,7 +5,7 @@ Membres : BADIN-LÉGER Maxence, RASOLOFOARISON Valérie et Hammadi Sabrina
 ================================================================================
 RÈGLES
 - Une entrée par usage significatif (pas chaque autocomplétion).
-- Règle de l’équipe : à chaque appel à une IA, créer ou compléter une entrée selon AGENTS.md. Remplir tous les champs et demander au membre toute information manquante.
+- À chaque appel à une IA, créer ou compléter une entrée selon AGENTS.md. Sur le même sujet, noter chaque question de compréhension, réponse ou correction avec ses durées dans l’entrée existante. Demander les informations manquantes et laisser le membre choisir qui estime les durées.
 - Être honnête : un journal qui ne mentionne aucun refus ni aucune correction n'est pas crédible.
 - Ne JAMAIS coller de données personnelles (même fictives de bronze.assures) dans un outil d'IA externe.
 
@@ -22,7 +22,8 @@ RÉSULTAT   : ACCEPTÉ | ACCEPTÉ APRÈS CORRECTION | REFUSÉ
 CE QUI A ÉTÉ REFUSÉ / CORRIGÉ :
              (ce qui était faux, risqué ou inadapté ; comment vous l'avez détecté : test, doc, revue)
 VÉRIFICATION : (test dbt, pytest, lecture doc officielle, relecture binôme...)
-TEMPS      : estimé gagné / perdu
+TEMPS      : délai IA / lecture du chat / relecture dans l’éditeur / autre travail humain / temps sans IA / gain ou perte / provenance et hypothèses
+RELANCE n  : question ou demande / réponse ou correction / temps de l’itération
 --------------------------------------------------------------------------------
 
 BILAN FINAL (obligatoire, 10-15 lignes)
@@ -177,4 +178,23 @@ RÉSULTAT   : Les cinq sources Bronze disposent des trois métadonnées. Les qua
 CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Quatre sources de référence avaient un owner et une sensibilité mais aucun steward. Contacts ajoutés pour assures, contrats, prestataires et enquetes. Métadonnées déjà renseignées et champ ingested_at conservés.
 VÉRIFICATION : Codex a relu AGENTS.md, README.md, CONTEXTE.md, le catalogue de gouvernance et la consigne fournie. dbt parse et dbt docs generate réussissent sur une copie de la base locale. Le manifeste contient les trois métadonnées de chacune des cinq sources et le catalogue identifie leurs cinq tables du schéma Bronze.
 TEMPS      : Durée mesurée par Codex pour les deux commandes dbt : 6,82 s. Temps total de réponse IA non mesuré. Estimation de Codex : environ 3 min pour relire les changements et le résultat des vérifications, environ 10 min pour compléter et vérifier le YAML seule. Gain estimé : 7 min de travail actif. Relecture effective et gain réel non mesurés.
+--------------------------------------------------------------------------------
+#ID        : 012
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : Transversal — Ajout d’une instruction d’estimation du temps
+OUTIL      : Codex
+POURQUOI   : Estimer les durées lorsque les membres ne peuvent pas les fournir et utiliser le même calcul dans toute l’équipe.
+DEMANDE    : Ajouter à AGENTS.md un barème commun pour estimer la relecture et le gain ou la perte de temps, et consigner ce changement dans le journal IA.
+RÉSULTAT   : AGENTS.md propose un barème par bloc et un exemple de calcul issu du L2.1. Les règles et le modèle du journal renvoient à ce barème. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : La consigne générale de demander les informations manquantes a été précisée. Pour les durées manquantes, l’assistant applique directement le barème et indique la provenance des estimations.
+VÉRIFICATION : Codex a contrôlé la cohérence entre la règle, le modèle du champ TEMPS et le calcul du L2.1 (10 − 3 = 7 min). Le barème distingue le délai IA du travail actif humain et permet de consigner un gain ou une perte.
+TEMPS      : Délai IA non mesuré. Estimation de l’IA pour une prise en main, un bloc de réalisation coordonné entre deux fichiers (×2) et un bloc de vérification simple (×1). Sans IA : 3 + 8 + 3 = 14 min. Temps actif humain avec IA : 1 + 2 + 1 = 4 min, dont 3 min de relecture. Gain estimé : 10 min. Temps effectif de relecture non mesuré.
+RELANCE 1  : Sabrina demande de poser les questions sur les informations manquantes. Pour les durées, elle veut que le membre choisisse entre sa propre estimation et celle de l’assistant. Si le membre délègue cette estimation, partir du délai de réponse observé et de la longueur du texte remis.
+RÉSULTAT APRÈS RELANCE : Le barème automatique par bloc est remplacé dans AGENTS.md par un barème de lecture à 200 mots par minute, appliqué à la demande du membre. Le calcul du gain prend en compte la lecture, le travail humain complémentaire et le temps d’attente. Le modèle du journal a été aligné. Validation de Sabrina en attente.
+TEMPS DE LA RELANCE : Délai complet de la réponse non mesuré. Temps de lecture et gain ou perte en attente du choix de Sabrina.
+COMPLÉMENT DE TEMPS, RELANCE 1 : Délai du tour mesuré par Codex après coup : 1 min 41 s. Estimation de l’IA : 40 s pour lire la réponse (132 mots), 2 min 30 s pour relire le texte modifié dans l’éditeur (499 mots), 1 min pour formuler la relance. Total estimé : 5 min 51 s en comptant le délai comme temps d’attente.
+RELANCE 2  : Sabrina demande d’inclure la relecture du code et des documents dans VS Code et de tracer chaque aller-retour, y compris une question de compréhension. Elle demande une estimation du temps d’itération pour cette mise à jour.
+RÉSULTAT APRÈS RELANCE 2 : AGENTS.md distingue la lecture du chat (200 mots/min) et la relecture dans l’éditeur (200 mots/min pour la prose, 20 lignes utiles/min pour le code). Une question ou une correction sur le même point reste dans l’entrée existante. Le journal conserve la demande, la réponse et les durées par itération. Validation de Sabrina en attente.
+TEMPS DE LA RELANCE 2 : Délai partiel mesuré par Codex du début du tour jusqu’au calcul avant l’écriture finale : 2 min 15 s. Estimation de l’IA : 40 s pour lire la réponse (environ 122 mots), 2 min 30 s pour relire les consignes et le journal dans l’éditeur (489 mots), 1 min pour formuler la relance. Temps humain estimé : 4 min 10 s. Total estimé à partir du délai observé : 6 min 25 s en supposant qu’il correspond à de l’attente. Les pauses entre les tours et le temps de relecture effectif restent inconnus.
 --------------------------------------------------------------------------------
