@@ -9,16 +9,12 @@
 /* Manuel : fond clair par défaut, lecture resserrée, aucun effet décoratif. */
 .maa-manual { max-width: 58rem; padding: 3rem 1.25rem 4rem; }
 .maa-intro { padding-bottom: 2rem; border-bottom: 1px solid var(--ifm-color-emphasis-300); }
-.maa-intro h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; }
+.maa-intro h1 { font-size: clamp(2rem, 4vw, 2.5rem); line-height: 1.2; }
 .maa-manual section { margin-top: 2.5rem; }
-.maa-flow { font-weight: 600; }
-.maa-table { overflow-x: auto; }
-.maa-table table { display: table; width: 100%; }
-.maa-status { font-size: .9rem; white-space: nowrap; }
 .maa-note { border-left: 3px solid var(--ifm-color-primary); padding: .5rem 1.25rem; margin-top: 3rem; }
 .maa-note p { margin: .5rem 0; }
 .markdown { max-width: 52rem; }
 .markdown table { display: block; overflow-x: auto; }
 .theme-doc-markdown h2 { scroll-margin-top: 5rem; }
 .markdown svg[id^='mermaid'] { max-width: 100%; height: auto; }
-@media (max-width: 600px) { .maa-manual { padding-top: 2rem; } .maa-table th, .maa-table td { padding: .65rem; } }
+@media (max-width: 600px) { .maa-manual { padding-top: 2rem; } }

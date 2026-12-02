@@ -2,33 +2,22 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 
-const lots = [
- ['L0', 'Cadrage', 'Réalisé', 'l0-cadrage/organisation'],
- ['L1', 'Ingestion', 'Réalisé', 'l1-ingestion/vue-ensemble'],
- ['L2', 'Modélisation', 'En cours', 'parcours/l2-modelisation'],
- ['L3', 'Gouvernance', 'À venir', 'parcours/l3-gouvernance'],
- ['L4', 'Qualité', 'À venir', 'parcours/l4-qualite'],
- ['L5', 'Machine learning', 'À venir', 'parcours/l5-modele'],
- ['L6', 'RAG', 'À venir', 'parcours/l6-rag'],
- ['L7', 'API de scoring', 'À venir', 'parcours/l7-api'],
- ['L8', 'Monitoring', 'À venir', 'parcours/l8-monitoring'],
- ['L9', 'Éthique et conformité', 'À venir', 'parcours/l9-ethique'],
- ['Bonus', 'Dagster', 'Optionnel / non commencé', 'parcours/bonus-dagster'],
-];
-
 export default function Home() {
- return <Layout title="Le manuel du projet MAA" description="Comprendre et préparer les lots L0 à L9 du TP de gouvernance Data et IA.">
+ return <Layout title="Détecter la fraude aux sinistres" description="Notre parcours pratique de gouvernance des données et d’intelligence artificielle pour Mutuelle Alpine Assurances.">
   <main className="container maa-manual">
-   <header className="maa-intro"><p className="maa-eyebrow">M2 · Gouvernance des données et intelligence artificielle</p>
-    <h1>Comprendre la chaîne.<br/>Expliquer chaque décision.</h1>
-    <p className="maa-lead">Le manuel technique de Mutuelle Alpine : des déclarations de sinistre à une aide à la revue humaine, traçable et explicable.</p>
-    <p><Link to="/docs/introduction">Comprendre le projet</Link> · <Link to="/docs/architecture-globale">Lire l’architecture</Link> · <Link to="/docs/verifications/l0-l1">Préparer les vérifications</Link></p>
+   <header className="maa-intro">
+    <p className="maa-eyebrow">M2 · TP fil rouge · Mutuelle Alpine Assurances</p>
+    <h1>Détecter la fraude aux sinistres</h1>
+    <p className="maa-lead">Nous construisons une chaîne de données et d’intelligence artificielle pour aider quatre enquêteurs à choisir les dossiers à examiner.</p>
    </header>
-   <section aria-labelledby="chaine"><h2 id="chaine">La chaîne cible</h2><p className="maa-flow">Collecter → conserver → structurer → gouverner → évaluer → servir → superviser → auditer.</p><p>Kafka et le batch alimentent DuckDB. Les lots suivants préparent l’analyse, le modèle, l’assistant documentaire et leur supervision. Ces composants futurs ne sont pas présentés comme déployés.</p></section>
-   <section aria-labelledby="lots"><h2 id="lots">Parcours du TP</h2><p>Avancement déclaré par l’équipe ; les preuves techniques sont indiquées séparément dans chaque chapitre.</p>
-    <div className="maa-table"><table><thead><tr><th>Lot</th><th>Lire le chapitre</th><th>Avancement déclaré</th></tr></thead><tbody>{lots.map(([id, label, status, route]) => <tr key={id}><td>{id}</td><td><Link to={'/docs/' + route}>{label}</Link></td><td><span className="maa-status">{status}</span></td></tr>)}</tbody></table></div>
+   <section aria-labelledby="parcours">
+    <h2 id="parcours">Comprendre chaque étape</h2>
+    <p>Nous partons des déclarations et des exports de référence. Nous conservons le brut, préparons les tables, définissons les responsabilités et les contrôles, puis étudions le modèle, son service et sa supervision.</p>
+    <p>Chaque lot réunit ses explications, ses schémas et les commandes utiles. Les concepts apparaissent lorsqu’ils nous aident à comprendre un choix.</p>
+    <p><Link to="/docs/introduction">Lire la vue d’ensemble du TP</Link></p>
+    <p><Link to="/docs/l0-cadrage">Commencer par L0 — Cadrage et installation</Link></p>
    </section>
-   <aside className="maa-note"><strong>Le score aide à choisir une revue.</strong><p>Un humain décide de l’indemnisation. Les données synthétiques restent protégées comme des données personnelles.</p></aside>
+   <p className="maa-note">Le score aide à orienter une revue. La décision d’indemnisation reste humaine, et nous protégeons les données synthétiques comme des données personnelles.</p>
   </main>
  </Layout>;
 }
