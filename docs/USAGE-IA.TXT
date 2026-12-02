@@ -25,6 +25,17 @@ VÉRIFICATION : (test dbt, pytest, lecture doc officielle, relecture binôme...)
 TEMPS      : délai IA / lecture du chat / relecture dans l’éditeur / autre travail humain / temps sans IA / gain ou perte / provenance et hypothèses
 
 --------------------------------------------------------------------------------
+#ID        : 020
+DATE       : 2026-12-02
+AUTEUR     : Maxence
+LOT TP     : L3 — Gouvernance et vérification
+OUTIL      : Codex
+RÉSULTAT   : RACI, matrice des accès, limites RGPD et fiche de vérification L3 ajoutés.
+VÉRIFICATION : décisions humaines, moindre privilège et test de rupture documentés.
+TEMPS      : Estimation : 10 à 15 min. Temps chronométré : non mesuré précisément.
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
 #ID        : 019
 DATE       : 2026-12-02
 AUTEUR     : Maxence
