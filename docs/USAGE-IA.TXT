@@ -154,3 +154,15 @@ CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Aucune correction demandée à ce stade.
 VÉRIFICATION : Codex a lu le Makefile, le profil dbt et les chemins de sortie des scripts. Le dossier warehouse est absent et les trois partitions du topic local sont vides. Aucun producteur ni traitement dbt lancé pour ce diagnostic.
 TEMPS      : Délai IA non chronométré. Temps de relecture et estimation du gain ou de la perte à préciser par Sabrina.
 --------------------------------------------------------------------------------
+#ID        : 010
+DATE       : 2026-11-20
+AUTEUR     : Sabrina
+LOT TP     : L2 — Répartition du travail dbt
+OUTIL      : Codex
+POURQUOI   : Identifier les modèles indépendants et ceux à tester ensemble pour travailler à trois.
+DEMANDE    : Peut-on découper L2 en plusieurs PR et pourquoi ?
+RÉSULTAT   : Proposition de deux PR parallèles, sinistres et référentiels, suivies de la table de faits puis des features et des vérifications finales. Répartition proposée à l’équipe, décision en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Aucun retour à ce stade.
+VÉRIFICATION : Codex a consulté la branche active feat/l2-dbt, les sources déclarées, le gabarit stg_sinistres et les critères L2 du contexte de l’équipe.
+TEMPS      : Délai IA non chronométré. Temps de relecture et estimation du gain ou de la perte à préciser par Sabrina.
+--------------------------------------------------------------------------------
