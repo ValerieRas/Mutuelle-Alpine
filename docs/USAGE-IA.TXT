@@ -25,6 +25,16 @@ VÉRIFICATION : (test dbt, pytest, lecture doc officielle, relecture binôme...)
 TEMPS      : délai IA / lecture du chat / relecture dans l’éditeur / autre travail humain / temps sans IA / gain ou perte / provenance et hypothèses
 
 --------------------------------------------------------------------------------
+#ID        : 022
+DATE       : 2026-12-02
+AUTEUR     : Maxence
+LOT TP     : L3 — Stabilisation Marquez
+OUTIL      : Codex
+RÉSULTAT   : Alias PostgreSQL Marquez ajouté dans Compose et démarrage ciblé documenté.
+VÉRIFICATION : Compose, émission OpenLineage et API Marquez validés. Job L3 `COMPLETED`. Temps estimé : 10 à 15 min.
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
 #ID        : 021
 DATE       : 2026-12-02
 AUTEUR     : Maxence
