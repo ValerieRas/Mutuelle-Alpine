@@ -271,4 +271,10 @@ TEMPS      : Délai partiel du tour jusqu’au relevé avant l’écriture : 2 m
 RELANCE 1  : Sabrina poursuit la réflexion L2 et demande une explication du classement, du filtre QUALIFY et du fan-out.
 RÉSULTAT DE LA RELANCE : Les réponses ont été mises en forme au fil des échanges avec Sabrina dans docs/reflexion-l2.md. Le choix KISS porte sur une CTE de classement évitée. La réponse sur le fan-out s’appuie sur le test dbt et l’essai sur une copie. Codex a expliqué les deux mécanismes avec des exemples construits. Relecture de Sabrina en attente.
 TEMPS DE LA RELANCE : 10 min 9 s observées du début du tour jusqu’au relevé avant l’écriture. Temps de lecture non communiqué.
+RELANCE 2  : Sabrina demande si les cinq étapes, les critères de fin et la réflexion du L2 sont terminés.
+RÉSULTAT DE LA RELANCE 2 : Codex a vérifié les modèles et les métadonnées sur b3ea59d, sans écart dans dbt/maa par rapport au commit testé c3704b5. Les 13 modèles et 37 tests passent, les comptages donnent 11 883 faits et 117 rejets et la réflexion est rédigée. Les dépendances du graphe dbt sont vérifiées dans le fichier généré. La lisibilité de son rendu à l’écran reste à confirmer.
+TEMPS DE LA RELANCE 2 : 48 s observées du début du tour jusqu’au relevé avant l’écriture. Temps de lecture non communiqué.
+RELANCE 3  : Sabrina demande où se trouve le bouton du graphe dans la documentation dbt.
+RÉSULTAT DE LA RELANCE 3 : Codex a relu l’aide intégrée et le libellé du bouton dans dbt-docs.html. L’icône bleue en bas à droite affiche l’infobulle View Lineage Graph et ouvre le graphe. Le rendu du graphe n’a pas été vérifié visuellement lors de cette relance.
+TEMPS DE LA RELANCE 3 : 28 s observées du début du tour jusqu’au relevé avant l’écriture. Temps de lecture non communiqué.
 --------------------------------------------------------------------------------
