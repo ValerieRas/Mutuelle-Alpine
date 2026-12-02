@@ -25,7 +25,7 @@ VÉRIFICATION : (test dbt, pytest, lecture doc officielle, relecture binôme...)
 TEMPS      : délai IA / lecture du chat / relecture dans l’éditeur / autre travail humain / temps sans IA / gain ou perte / provenance et hypothèses
 
 --------------------------------------------------------------------------------
-#ID        : 022
+#ID        : 024
 DATE       : 2026-12-02
 AUTEUR     : Maxence
 LOT TP     : L3 — Stabilisation Marquez
@@ -36,7 +36,7 @@ TEMPS      : 15 min, temps retenu par Maxence pour le diagnostic, la correction 
 --------------------------------------------------------------------------------
 
 --------------------------------------------------------------------------------
-#ID        : 021
+#ID        : 023
 DATE       : 2026-12-02
 AUTEUR     : Maxence
 LOT TP     : L3 — Lignée technique
@@ -47,7 +47,7 @@ TEMPS      : 45 min, temps retenu par Maxence pour la lignée, `dbt-ol`, le scri
 --------------------------------------------------------------------------------
 
 --------------------------------------------------------------------------------
-#ID        : 020
+#ID        : 022
 DATE       : 2026-12-02
 AUTEUR     : Maxence
 LOT TP     : L3 — Gouvernance et vérification
@@ -58,7 +58,7 @@ TEMPS      : 25 min, temps retenu par Maxence pour le RACI, la matrice des accè
 --------------------------------------------------------------------------------
 
 --------------------------------------------------------------------------------
-#ID        : 019
+#ID        : 021
 DATE       : 2026-12-02
 AUTEUR     : Maxence
 LOT TP     : L3 — Catalogue et registre des traitements
