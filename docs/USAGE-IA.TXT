@@ -226,3 +226,20 @@ TEMPS      : Durée interne du build mesurée par dbt : 2,01 s. Durée du tour i
 RELANCE 1  : Sabrina indique 15 min de lecture et de compréhension. La durée a été reportée dans le champ TEMPS.
 TEMPS DE LA RELANCE : 22 s observées du début du tour jusqu’au relevé avant l’écriture.
 --------------------------------------------------------------------------------
+#ID        : 015
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Exercice 4, variables ML
+OUTIL      : Codex
+POURQUOI   : Préparer les variables disponibles à la déclaration, distinguer les conclusions d’enquête et réserver l’âge, la zone et le sexe à l’audit.
+DEMANDE    : Créer ml_features_sinistres avec les variables explicatives, le label et les colonnes _audit_age, _audit_zone, _audit_sexe.
+RÉSULTAT   : Une ligne par sinistre Gold. Label 1 pour fraude confirmée, 0 pour sinistre légitime et NULL quand aucune conclusion reconnue ne permet de trancher. La vue ml_features_sinistres_score projette explicitement dix variables de déclaration pour le futur score. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Une jointure gauche conserve les dossiers sans enquête. La vue score exclut le label, les attributs d’audit, l’identifiant du dossier et la date de suivi. Le premier build a signalé un nombre de colonnes différent entre les lignes attendues du test unitaire. Les champs attendus ont été uniformisés et le build a réussi.
+VÉRIFICATION : Codex a vérifié le cahier de TP et le schéma du dépôt. Sur une copie locale, dbt build --profiles-dir . valide 13 modèles et 37 tests. dbt docs generate produit le catalogue. Le test de grain préserve les 11 883 identifiants Gold. Les vérifications agrégées donnent 346 labels à 1, 2 470 labels à 0 et 9 067 labels NULL. Les 9 067 dossiers sans enquête ont tous un label NULL. DESCRIBE ml.ml_features_sinistres_score confirme la projection de dix variables. L’ajout volontaire de _audit_age dans une seconde copie fait échouer le test d’exclusion. Aucune ligne personnelle ou d’enquête n’a été affichée.
+TEMPS      : Durée interne du build mesurée par dbt : 2,45 s. Durée du tour initial relevée dans l’historique Codex : 4 min 26 s (relevé partiel avant l’écriture : 3 min 59 s). Estimation de lecture et de compréhension retenue à la demande de Sabrina : 10 min au total, pour le code dans VS Code et l’explication dans le chat. Temps sans IA et gain ou perte non renseignés.
+RELANCE 1  : Sabrina demande à quoi sert ml_features_sinistres.
+RÉPONSE À LA RELANCE : Codex a relu le modèle SQL, la vue score et le gabarit d’entraînement. La table rassemble par dossier les données de déclaration qui servent à apprendre, la conclusion d’enquête comme cible quand elle est connue et les attributs réservés à l’audit. La vue score sélectionne les seules variables explicatives.
+TEMPS DE LA RELANCE : 43 s pour le tour d’explication, relevées dans l’historique Codex (relevé partiel avant l’écriture : 25 s). Sa lecture est comprise dans les 10 min globales.
+RELANCE 2  : Sabrina confirme que sa question de compréhension doit être consignée et demande de retenir 10 min pour la lecture et la compréhension. Le champ TEMPS est complété.
+TEMPS DE LA RELANCE 2 : 29 s observées du début du tour jusqu’au relevé avant l’écriture.
+--------------------------------------------------------------------------------

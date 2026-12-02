@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: ml_features_sinistres
+    description: "Une ligne par sinistre Gold. Les variables de score viennent de la déclaration. Le label et les attributs d’audit ont des usages distincts."
+    columns:
+      - name: id_sinistre
+        description: "Clé de rapprochement du dossier."
+        data_tests: [not_null, unique]
+      - name: date_declaration
+        description: "Date de référence pour une évaluation chronologique."
+      - name: label
+        description: "1 pour fraude confirmée, 0 pour sinistre légitime, NULL en l’absence de conclusion reconnue."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+      - name: _audit_age
+        description: "Âge à la date de référence du projet, réservé à l’audit."
+      - name: _audit_zone
+        description: "Zone de résidence, réservée à l’audit."
+      - name: _audit_sexe
+        description: "Sexe de l’assuré, réservé à l’audit."
+
+  - name: ml_features_sinistres_score
+    description: "Projection des seules variables explicatives du score. Les colonnes de suivi, de label et d’audit sont documentées dans ml_features_sinistres."
+
+unit_tests:
+  - name: conserve_les_sinistres_sans_conclusion
+    model: ml_features_sinistres
+    given:
+      - input: ref('fct_sinistres')
+        rows:
+          - id_sinistre: S1
+            id_assure_pseudo: A1
+            date_survenance: '2025-11-29'
+            date_declaration: '2025-12-01'
+          - {id_sinistre: S2}
+          - {id_sinistre: S3}
+          - {id_sinistre: S4}
+      - input: ref('stg_enquetes')
+        rows:
+          - {id_sinistre: S1, conclusion: fraude_confirmee}
+          - {id_sinistre: S2, conclusion: sinistre_legitime}
+          - {id_sinistre: S4, conclusion: null}
+      - input: ref('dim_assure')
+        rows:
+          - {id_assure_pseudo: A1, age: 38, zone: rurale, sexe: F}
+    expect:
+      rows:
+        - {id_sinistre: S1, label: 1, delai_declaration_jours: 2, _audit_age: 38, _audit_zone: rurale, _audit_sexe: F}
+        - {id_sinistre: S2, label: 0, delai_declaration_jours: null, _audit_age: null, _audit_zone: null, _audit_sexe: null}
+        - {id_sinistre: S3, label: null, delai_declaration_jours: null, _audit_age: null, _audit_zone: null, _audit_sexe: null}
+        - {id_sinistre: S4, label: null, delai_declaration_jours: null, _audit_age: null, _audit_zone: null, _audit_sexe: null}
