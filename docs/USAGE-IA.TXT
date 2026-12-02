@@ -257,3 +257,18 @@ TEMPS      : Durées mesurées des commandes : dbt build 5,79 s et dbt docs gene
 RELANCE 1  : Sabrina demande à Codex d’estimer le temps de vérification. Le calcul et ses hypothèses figurent dans le champ TEMPS.
 TEMPS DE LA RELANCE : 1 min 9 s observées du début du tour jusqu’au calcul. Pour le total avec IA, ajout estimé de 20 s pour formuler les demandes et 30 s pour lire la réponse à la relance. Avec les deux délais observés comptés comme temps d’attente, durée totale estimée de 8 min 34 s à ce stade, soit environ 1 min de gain. Temps effectif de vérification non mesuré.
 --------------------------------------------------------------------------------
+#ID        : 017
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Critères de fin et réflexion KISS / fan-out
+OUTIL      : Codex
+POURQUOI   : Vérifier les critères de fin du lot et préparer une réponse que Sabrina rédige avec l’assistant.
+DEMANDE    : Vérifier les comptages et le graphe dbt, puis préparer la réflexion sur la CTE et le fan-out en gardant la trace de la démarche.
+RÉSULTAT   : Brouillon créé dans docs/reflexion-l2.md avec les critères et les preuves. Les réponses aux deux questions restent à rédiger avec Sabrina.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : L’historique de stg_sinistres montre QUALIFY dès le premier commit du staging. Le brouillon invite à expliquer la CTE évitée. La tentative d’ouvrir l’HTML local dans le navigateur intégré a été bloquée, donc l’affichage reste à contrôler visuellement.
+VÉRIFICATION : Codex a relu la page 4 du cahier de TP, les preuves du build complet (entrée 016), le manifeste et les tests. Les fichiers dbt sont identiques entre c3704b5 et 91cac51. Les dépendances attendues figurent dans l’HTML autonome. Le résultat du test sur un contrat dupliqué confirme un échec avec 3 occurrences en trop.
+TEMPS      : Délai partiel du tour jusqu’au relevé avant l’écriture : 2 min 0 s. Durées de lecture et de rédaction à estimer avec Sabrina.
+RELANCE 1  : Sabrina poursuit la réflexion L2 et demande une explication du classement, du filtre QUALIFY et du fan-out.
+RÉSULTAT DE LA RELANCE : Les réponses ont été mises en forme au fil des échanges avec Sabrina dans docs/reflexion-l2.md. Le choix KISS porte sur une CTE de classement évitée. La réponse sur le fan-out s’appuie sur le test dbt et l’essai sur une copie. Codex a expliqué les deux mécanismes avec des exemples construits. Relecture de Sabrina en attente.
+TEMPS DE LA RELANCE : 10 min 9 s observées du début du tour jusqu’au relevé avant l’écriture. Temps de lecture non communiqué.
+--------------------------------------------------------------------------------
