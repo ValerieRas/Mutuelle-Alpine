@@ -25,6 +25,16 @@ VÉRIFICATION : (test dbt, pytest, lecture doc officielle, relecture binôme...)
 TEMPS      : délai IA / lecture du chat / relecture dans l’éditeur / autre travail humain / temps sans IA / gain ou perte / provenance et hypothèses
 
 --------------------------------------------------------------------------------
+#ID        : 021
+DATE       : 2026-12-02
+AUTEUR     : Maxence
+LOT TP     : L3 — Lignée technique
+OUTIL      : Codex
+RÉSULTAT   : `governance/lineage_emit.py` ajoute une émission OpenLineage synthétique Bronze → Silver → Gold → ML, sans lignes ni données personnelles.
+VÉRIFICATION : Temps estimé : 10 à 15 min. Emission API testée après démarrage de Marquez.
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
 #ID        : 020
 DATE       : 2026-12-02
 AUTEUR     : Maxence
