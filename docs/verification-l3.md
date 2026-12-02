@@ -32,9 +32,29 @@ Depuis `dbt/maa/`, après activation de l'environnement et présence de la base 
 dbt docs generate --profiles-dir . --static
 ```
 
+Pour la lignée OpenLineage complète, avec Marquez démarré :
+
+```powershell
+cd ../..
+make lineage
+```
+
 Attendu : le catalogue dbt contient les dépendances Bronze → Silver → Gold → ML. Conserver `target/manifest.json`, `target/catalog.json` et une capture du graphe.
 
-## 4. Marquez
+## 4. Data contract
+
+`dbt/maa/models/marts/_marts.yml` impose `contract.enforced: true` sur `fct_sinistres`. Le contrat lisible par les consommateurs est dans `governance/data_contract_fct_sinistres.yaml`.
+
+Pour conserver une preuve de rupture, travailler sur une copie du dépôt, renommer volontairement une colonne de `fct_sinistres`, puis relancer :
+
+```powershell
+cd dbt/maa
+dbt build --select fct_sinistres --profiles-dir .
+```
+
+Attendu : le build échoue sur le contrat, le premier message est conservé, puis la copie est supprimée ou restaurée. Aucun renommage volontaire n'est fait dans la branche de travail.
+
+## 5. Marquez
 
 Pour la preuve d'exécution distribuée, démarrer le profil prévu par le dépôt :
 

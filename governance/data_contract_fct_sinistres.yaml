@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: DataContract
+id: maa.gold.fct_sinistres
+version: 1.0.0
+status: draft
+owner: direction-indemnisation
+steward: equipe-data
+description: Une ligne par sinistre valide, sans rejet métier.
+schema:
+  - name: id_sinistre
+    type: string
+    required: true
+    unique: true
+  - name: id_contrat_pseudo
+    type: string
+    required: false
+  - name: id_assure_pseudo
+    type: string
+    required: false
+  - name: id_prestataire
+    type: string
+    required: false
+  - name: date_survenance
+    type: date
+    required: true
+  - name: date_declaration
+    type: date
+    required: true
+  - name: heure_survenance
+    type: integer
+  - name: type_sinistre
+    type: string
+  - name: montant_declare
+    type: decimal(18,2)
+  - name: canal_declaration
+    type: string
+  - name: nb_tiers
+    type: integer
+  - name: temoins
+    type: boolean
+  - name: photos_jointes
+    type: integer
+  - name: constat_amiable
+    type: boolean
+  - name: source
+    type: string
+  - name: partition
+    type: integer
+  - name: offset
+    type: integer
+  - name: ingested_at
+    type: timestamp
+quality:
+  grain: one row per id_sinistre
+  rules:
+    - id: unique_id_sinistre
+      check: id_sinistre is unique and not null
+    - id: valid_dates
+      check: date_declaration >= date_survenance
+    - id: valid_referential_links
+      check: relationships to dimensions pass when keys are present
+freshness:
+  target: 24h
+  measurement: maximum(ingested_at)
+change_policy:
+  compatibility: backward-compatible by default
+  breaking_change: require version bump, migration note and consumer validation
+  rename: forbidden without migration, deprecation period and explicit contract update
+access:
+  classification: C3
+  consumers: gestionnaires-sinistres, cellule-anti-fraude, analystes
