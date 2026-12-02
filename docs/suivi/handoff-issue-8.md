@@ -6,9 +6,9 @@ Cette fiche permet de reprendre l’harmonisation des consignes du dépôt MAA e
 | --- | --- |
 | Issue | [Harmoniser AGENTS.md et créer les skills de travail d’équipe](https://github.com/ValerieRas/Mutuelle-Alpine/issues/8) |
 | Dernière mise à jour | 2 décembre 2026 · Sabrina avec Codex |
-| État | Procédures et contrôle des fiches prêts pour la relecture |
-| Point de départ | `main` au commit `11bc971`, modifications locales |
-| PR | En attente de relecture et de publication |
+| État | PR ouverte, conflit du journal IA à résoudre |
+| Branche de livraison | `feature/issue-8-team-workflows` au commit `83fa080` |
+| PR | [PR nº 11](https://github.com/ValerieRas/Mutuelle-Alpine/pull/11) vers `main` |
 
 ## Ce qui a été fait
 
@@ -24,11 +24,13 @@ Cette fiche permet de reprendre l’harmonisation des consignes du dépôt MAA e
 
 **Commandes et résultats attendus.** Depuis la racine, suivre les [commandes de contrôle des fiches](../documentation-structure.md#contrôler-une-fiche-de-suivi). Les fiches L2 et issue nº 8 doivent afficher `OK`. Depuis le même clone, `git diff --check` doit se terminer sans erreur.
 
-**Vérifications.** Les deux fiches passent le contrôle sous Python 3.11. Sur une copie isolée, la commande du workflow détecte séparément une rubrique absente, un champ manquant, un lien cassé et une ancre introuvable. Elle accepte une fiche conforme avant création de PR. Les 14 tests d’ingestion passent aussi sous Python 3.11. Les trois parcours ont été parcourus à blanc. La reprise utilise la fiche L2 existante, la nouvelle PR a une description de travail et l’essai sur une copie de la PR nº 10 modifie seulement son corps.
+**Vérifications.** Les deux fiches passent le contrôle sous Python 3.11. Sur une copie isolée, la commande du workflow détecte séparément une rubrique absente, un champ manquant, un lien cassé et une ancre introuvable. Elle accepte une fiche conforme avant création de PR. Les 14 tests d’ingestion passent aussi sous Python 3.11. Les trois parcours ont été parcourus à blanc. Sabrina a validé le scénario de reprise L2 sans PR dans une nouvelle conversation Codex. L’ouverture et la référence de la PR nº 11 depuis l’issue ont été vérifiées sur GitHub. La reprise utilise la fiche L2 existante, la nouvelle PR a une description de travail et l’essai sur une copie de la PR nº 10 modifie seulement son corps.
 
-**Blocages.** La relecture humaine est attendue avant publication. Les scénarios réels à deux membres restent à réaliser.
+**Blocages.** GitHub signale un conflit dans `docs/USAGE-IA.TXT` avec `main`. Aucun passage de GitHub Actions n’est visible pour la PR. La comparaison des trois scénarios par deux membres reste à faire.
 
 ## Où reprendre
+
+Réconcilier le journal IA avec `main` en conservant les entrées des deux branches. Soumettre le diff résultant à la relecture avant commit ou push.
 
 Deux membres reprennent chacun les trois demandes ci-dessous et comparent les contrôles et les informations de livraison obtenus. Consigner qui a testé et ce qui a été observé pour chaque cas.
 
@@ -39,7 +41,3 @@ Deux membres reprennent chacun les trois demandes ci-dessous et comparent les co
 | « Complète uniquement la description de la PR existante. » | Le corps publié est relu. Le titre, les branches, les autres métadonnées et les fichiers du dépôt sont préservés. |
 
 Soumettre le diff et ses résultats à une relecture explicite avant tout commit ou push. Confirmer le résultat du workflow sur la première PR autorisée. Une fois le nouveau chemin de la fiche L2 publié, vérifier le lien d’exemple dans l’issue.
-
-### Message Teams
-
-> Bonjour, les changements de l’[issue nº 8](https://github.com/ValerieRas/Mutuelle-Alpine/issues/8) sont prêts à relire. La fiche `docs/suivi/handoff-issue-8.md` donne les commandes de contrôle et les trois scénarios à comparer à deux. On y ajoutera le lien de la PR après validation et publication.

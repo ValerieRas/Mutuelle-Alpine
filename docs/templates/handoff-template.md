@@ -32,10 +32,3 @@ Copier ce modèle dans `docs/suivi/` et tenir une fiche par lot, ou par issue po
 
 [Indiquer la prochaine action, son point d’entrée et les décisions qui restent à prendre.]
 
-### Prompt de reprise (facultatif)
-
-> Je reprends [lot ou issue]. Lis `AGENTS.md` et [chemin de la fiche]. Vérifie [contrôle de reprise], puis aide-moi sur [prochaine action].
-
-### Message Teams (facultatif)
-
-> Bonjour, la fiche [lien] résume le travail réalisé, les commandes de vérification et le point de reprise. Voici le résultat observé [résultat]. La PR est disponible ici [lien, si elle existe].

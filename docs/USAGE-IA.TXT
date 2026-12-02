@@ -453,4 +453,11 @@ RELANCE 1  : Sabrina demande un exemple à tester dans une nouvelle conversation
 RÉSULTAT DE LA RELANCE 1 : Sabrina valide le scénario de passation en lecture seule. La demande consistait à retrouver la fiche L2 et à identifier les prérequis, les commandes, les résultats attendus et le point de départ du L3.
 VÉRIFICATION DE LA RELANCE 1 : Validation du test communiquée par Sabrina après son essai dans une nouvelle conversation Codex.
 TEMPS DE LA RELANCE 1 : Durée du test, temps de lecture et gain ou perte non communiqués.
+RELANCE 2  : Sabrina demande d’ouvrir la PR de l’issue #8 à partir de la branche déjà publiée.
+RÉSULTAT DE LA RELANCE 2 : PR créée : #11 (https://github.com/ValerieRas/Mutuelle-Alpine/pull/11). Elle vise main et référence l’issue avec Refs #8. La fiche de passation a été complétée localement pour relecture.
+VÉRIFICATION DE LA RELANCE 2 : Codex a contrôlé la branche de tête, la cible, la description et le lien depuis l’issue. Le contrôle local passe sur les deux fiches. GitHub signale un conflit avec main et aucun run n’est visible. Une fusion à blanc confirme que le conflit porte uniquement sur docs/USAGE-IA.TXT.
+TEMPS DE LA RELANCE 2 : Délai partiel depuis le relevé après ouverture jusqu’à la préparation de la note : 1 min 54 s. Temps humain non communiqué.
+RELANCE 3  : Sabrina demande de retirer le bloc « Message Teams » de la fiche de suivi de l’issue #8.
+RÉSULTAT DE LA RELANCE 3 : Bloc retiré de docs/suivi/handoff-issue-8.md et du diff de résolution proposé pour la PR #11.
+TEMPS DE LA RELANCE 3 : Délai de réponse non mesuré. Temps humain non communiqué.
 --------------------------------------------------------------------------------
