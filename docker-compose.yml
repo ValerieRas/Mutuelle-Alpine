@@ -97,6 +97,8 @@ services:
       POSTGRES_PASSWORD: marquez
     ports: ["5002:5000"]
     depends_on: [marquez-db]
+    links:
+      - "marquez-db:postgres"
 
   marquez-web:
     profiles: [lineage]

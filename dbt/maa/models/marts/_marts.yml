@@ -3,29 +3,37 @@ version: 2
 models:
   - name: fct_sinistres
     description: "Une ligne par sinistre Silver valide. Les clés des référentiels sont nulles si la correspondance est absente."
+    config:
+      contract:
+        enforced: true
     columns:
       - name: id_sinistre
+        data_type: varchar
         description: "Identifiant du dossier, unique dans la table de faits."
         data_tests: [not_null, unique]
       - name: id_assure_pseudo
+        data_type: varchar
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_assure')
                 field: id_assure_pseudo
       - name: id_contrat_pseudo
+        data_type: varchar
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_contrat')
                 field: id_contrat_pseudo
       - name: id_prestataire
+        data_type: varchar
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_prestataire')
                 field: id_prestataire
       - name: date_survenance
+        data_type: date
         data_tests:
           - not_null
           - relationships:
@@ -33,12 +41,39 @@ models:
                 to: ref('dim_date')
                 field: date_jour
       - name: date_declaration
+        data_type: date
         data_tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('dim_date')
                 field: date_jour
+      - name: heure_survenance
+        data_type: integer
+      - name: type_sinistre
+        data_type: varchar
+      - name: montant_declare
+        data_type: decimal(18,2)
+      - name: canal_declaration
+        data_type: varchar
+      - name: nb_tiers
+        data_type: integer
+      - name: temoins
+        data_type: boolean
+      - name: photos_jointes
+        data_type: integer
+      - name: constat_amiable
+        data_type: boolean
+      - name: source
+        data_type: varchar
+      - name: partition
+        data_type: integer
+        quote: true
+      - name: offset
+        data_type: bigint
+        quote: true
+      - name: ingested_at
+        data_type: timestamptz
 
   - name: dim_assure
     description: "Un assuré par clé pseudonymisée. L’âge à la date de référence, le sexe et la zone sont destinés à l’audit."

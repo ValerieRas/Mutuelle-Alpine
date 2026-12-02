@@ -1,3 +1,78 @@
-# L3 — TODO : catalogue « as code » : pour chaque dataset -> owner, steward, classification C1–C4, données perso, base légale, rétention, accès
 domaine: indemnisation
-datasets: []
+version: "1.0"
+classification:
+  C1: public
+  C2: interne
+  C3: confidentiel
+  C4: données_personnelles_ou_sensibles
+datasets:
+  - name: bronze.sinistres_events
+    source: Kafka maa.sinistres.declares.v1 / data/raw/sinistres_events.jsonl
+    owner: Direction Indemnisation
+    steward: steward.sinistres@maa
+    classification: C3
+    personal_data: true
+    legal_basis: intérêt_légitime_art_6_1_f_RGPD
+    retention: 12 mois après clôture du dossier, puis purge selon la politique validée
+    access: ingestion et data engineering; lecture agrégée pour pilotage
+    purpose: traçabilité de la réception et rejeu contrôlé
+  - name: bronze.assures
+    source: data/raw/assures.csv
+    owner: Direction Clients
+    steward: steward.assures@maa
+    classification: C4
+    personal_data: true
+    legal_basis: exécution_du_contrat_art_6_1_b_RGPD
+    retention: durée du contrat puis durée légale applicable
+    access: gestionnaires habilités et data engineering restreint; aucune IA distante
+    purpose: rattachement technique d'un sinistre à un assuré
+  - name: bronze.contrats
+    source: data/raw/contrats.csv
+    owner: Direction Produits
+    steward: steward.contrats@maa
+    classification: C2
+    personal_data: indirecte
+    legal_basis: exécution_du_contrat_art_6_1_b_RGPD
+    retention: durée du contrat puis durée légale applicable
+    access: gestionnaires et data engineering habilités
+    purpose: contexte contractuel du sinistre
+  - name: bronze.prestataires
+    source: data/raw/prestataires.csv
+    owner: Direction Achats
+    steward: steward.prestataires@maa
+    classification: C2
+    personal_data: possible
+    legal_basis: intérêt_légitime_art_6_1_f_RGPD
+    retention: durée de la relation fournisseur puis durée légale applicable
+    access: achats, gestionnaires et data engineering habilités
+    purpose: contexte du prestataire intervenant
+  - name: bronze.enquetes
+    source: data/raw/enquetes.csv
+    owner: Cellule Anti-Fraude
+    steward: steward.enquetes@maa
+    classification: C4
+    personal_data: true
+    legal_basis: intérêt_légitime_art_6_1_f_RGPD
+    retention: durée de la procédure puis purge selon la politique validée
+    access: cellule anti-fraude; accès data restreint; aucune IA distante
+    purpose: label d'apprentissage et audit, jamais variable de score en production
+  - name: gold.fct_sinistres
+    source: dbt silver + référentiels
+    owner: Direction Indemnisation
+    steward: steward.sinistres@maa
+    classification: C3
+    personal_data: indirecte
+    legal_basis: intérêt_légitime_art_6_1_f_RGPD
+    retention: durée de conservation du dossier sinistre
+    access: gestionnaires et analystes habilités
+    purpose: dossier métier pseudonymisé à grain sinistre
+  - name: ml.ml_features_sinistres_score
+    source: gold.fct_sinistres
+    owner: Direction Indemnisation
+    steward: steward.ml@maa
+    classification: C3
+    personal_data: indirecte
+    legal_basis: intérêt_légitime_art_6_1_f_RGPD
+    retention: durée de vie du modèle et audit associé
+    access: service de scoring et analystes habilités; lecture sans données d'enquête
+    purpose: variables disponibles au moment du score

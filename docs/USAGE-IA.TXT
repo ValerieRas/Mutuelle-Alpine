@@ -23,6 +23,51 @@ CE QUI A ÉTÉ REFUSÉ / CORRIGÉ :
              (ce qui était faux, risqué ou inadapté ; comment vous l'avez détecté : test, doc, revue)
 VÉRIFICATION : (test dbt, pytest, lecture doc officielle, relecture binôme...)
 TEMPS      : délai IA / lecture du chat / relecture dans l’éditeur / autre travail humain / temps sans IA / gain ou perte / provenance et hypothèses
+
+--------------------------------------------------------------------------------
+#ID        : 022
+DATE       : 2026-12-02
+AUTEUR     : Maxence
+LOT TP     : L3 — Stabilisation Marquez
+OUTIL      : Codex
+RÉSULTAT   : Alias PostgreSQL Marquez ajouté dans Compose et démarrage ciblé documenté.
+VÉRIFICATION : Compose, émission OpenLineage et API Marquez validés. Job L3 `COMPLETED`.
+TEMPS      : 15 min, temps retenu par Maxence pour le diagnostic, la correction Marquez et la documentation.
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+#ID        : 021
+DATE       : 2026-12-02
+AUTEUR     : Maxence
+LOT TP     : L3 — Lignée technique
+OUTIL      : Codex
+RÉSULTAT   : `governance/lineage_emit.py` ajoute une émission OpenLineage synthétique Bronze → Silver → Gold → ML, sans lignes ni données personnelles.
+VÉRIFICATION : Émission API testée après démarrage de Marquez.
+TEMPS      : 45 min, temps retenu par Maxence pour la lignée, `dbt-ol`, le script Python et le data contract `fct_sinistres`.
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+#ID        : 020
+DATE       : 2026-12-02
+AUTEUR     : Maxence
+LOT TP     : L3 — Gouvernance et vérification
+OUTIL      : Codex
+RÉSULTAT   : RACI, matrice des accès, limites RGPD et fiche de vérification L3 ajoutés.
+VÉRIFICATION : décisions humaines, moindre privilège et test de rupture documentés.
+TEMPS      : 25 min, temps retenu par Maxence pour le RACI, la matrice des accès et la fiche de vérification.
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+#ID        : 019
+DATE       : 2026-12-02
+AUTEUR     : Maxence
+LOT TP     : L3 — Catalogue et registre des traitements
+OUTIL      : Codex
+DEMANDE    : Formaliser le catalogue, le registre RGPD et les règles de minimisation du L3.
+RÉSULTAT   : Catalogue Bronze, Gold et ML complété. Registre des traitements et limites DPO/juridiques documentés.
+VÉRIFICATION : Relecture des entrées YAML et du registre.
+TEMPS      : 20 min, temps retenu par Maxence pour le catalogue, le registre et la minimisation.
+--------------------------------------------------------------------------------
 RELANCE n  : question ou demande / réponse ou correction / temps de l’itération
 --------------------------------------------------------------------------------
 
