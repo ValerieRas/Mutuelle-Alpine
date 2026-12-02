@@ -1,0 +1,25 @@
+name: Check handoff notes
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  handoffs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install Markdown parser
+        run: python -m pip install markdown-it-py==4.3.0
+      - name: Check changed handoff notes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python .github/scripts/check_handoffs.py --base "$BASE_SHA"
