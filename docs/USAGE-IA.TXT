@@ -449,4 +449,8 @@ RÉSULTAT   : AGENTS.md renvoie aux trois skills. Le workflow vérifie les fiche
 CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : La validation du diff avant tout commit ou push est la règle commune. Une demande limitée à la description d’une PR préserve les fichiers du dépôt. Le lien de PR reste facultatif pour une fiche initiale.
 VÉRIFICATION : L’issue #8 et la documentation GitHub Actions ont été relues. Le contrôle a validé les deux fiches sous Python 3.11 et a distingué rubrique manquante, champ manquant, lien cassé et ancre introuvable dans un clone de test. Les 14 tests d’ingestion passent. Trois parcours ont été simulés localement, dont une modification du seul corps à partir d’une copie des métadonnées de la PR #10. La comparaison par deux membres et le premier run GitHub restent en attente.
 TEMPS      : Délai partiel depuis le premier relevé du tour jusqu’à la préparation des modifications : 3 min 48 s. Temps de lecture et gain ou perte non communiqués.
+RELANCE 1  : Sabrina demande un exemple à tester dans une nouvelle conversation et confirme avoir approuvé le test de reprise du L2 sans PR.
+RÉSULTAT DE LA RELANCE 1 : Sabrina valide le scénario de passation en lecture seule. La demande consistait à retrouver la fiche L2 et à identifier les prérequis, les commandes, les résultats attendus et le point de départ du L3.
+VÉRIFICATION DE LA RELANCE 1 : Validation du test communiquée par Sabrina après son essai dans une nouvelle conversation Codex.
+TEMPS DE LA RELANCE 1 : Durée du test, temps de lecture et gain ou perte non communiqués.
 --------------------------------------------------------------------------------
