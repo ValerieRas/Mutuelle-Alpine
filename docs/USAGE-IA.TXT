@@ -23,6 +23,17 @@ CE QUI A ÉTÉ REFUSÉ / CORRIGÉ :
              (ce qui était faux, risqué ou inadapté ; comment vous l'avez détecté : test, doc, revue)
 VÉRIFICATION : (test dbt, pytest, lecture doc officielle, relecture binôme...)
 TEMPS      : délai IA / lecture du chat / relecture dans l’éditeur / autre travail humain / temps sans IA / gain ou perte / provenance et hypothèses
+
+--------------------------------------------------------------------------------
+#ID        : 019
+DATE       : 2026-12-02
+AUTEUR     : Maxence
+LOT TP     : L3 — Catalogue et registre des traitements
+OUTIL      : Codex
+DEMANDE    : Formaliser le catalogue, le registre RGPD et les règles de minimisation du L3.
+RÉSULTAT   : Catalogue Bronze, Gold et ML complété. Registre des traitements et limites DPO/juridiques documentés.
+VÉRIFICATION : Relecture des entrées YAML et du registre. Temps sans IA estimé : 15 à 20 min.
+--------------------------------------------------------------------------------
 RELANCE n  : question ou demande / réponse ou correction / temps de l’itération
 --------------------------------------------------------------------------------
 
