@@ -243,3 +243,17 @@ TEMPS DE LA RELANCE : 43 s pour le tour d’explication, relevées dans l’hist
 RELANCE 2  : Sabrina confirme que sa question de compréhension doit être consignée et demande de retenir 10 min pour la lecture et la compréhension. Le champ TEMPS est complété.
 TEMPS DE LA RELANCE 2 : 29 s observées du début du tour jusqu’au relevé avant l’écriture.
 --------------------------------------------------------------------------------
+#ID        : 016
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Exercice 5, validation du build dbt
+OUTIL      : Codex
+POURQUOI   : Valider le pipeline L2 de bout en bout et conserver les preuves pour la démonstration.
+DEMANDE    : Lancer le build dbt complet et vérifier qu’il passe au vert.
+RÉSULTAT   : Sur la copie locale du commit c3704b5 de feat/l2-dbt, dbt build --profiles-dir . valide 13 modèles et 37 tests (PASS=50, WARN=0, ERROR=0, SKIP=0). Les preuves locales sont dans validation-l2 du dossier Codex MMA, avec la sortie du build et la documentation dbt HTML autonome. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Le premier contrôle automatisé des preuves lisait run_results.json après dbt docs generate, qui réécrit ce fichier. Le contrôle final relève les résultats juste après dbt build, puis génère le catalogue. Le build lui-même a réussi à chaque lancement.
+VÉRIFICATION : Codex a exécuté dbt build --profiles-dir . puis dbt docs generate --profiles-dir . --static depuis dbt/maa sur une copie de la base historique, sans nouvelle ingestion. Comptages confirmés : 12 080 événements Bronze, 12 000 identifiants Silver, 11 883 sinistres Gold distincts, 117 rejets et 9 067 labels inconnus. Le manifeste et le catalogue contiennent les dépendances Bronze, Silver, Gold et ML attendues. La projection de score ne contient aucun champ d’audit ni label. Le commit testé correspond à la branche GitHub.
+TEMPS      : Durées mesurées des commandes : dbt build 5,79 s et dbt docs generate 4,23 s. Durée du tour initial relevée dans l’historique Codex : 3 min 35 s (relevé partiel avant l’écriture : 3 min 12 s). Vérification humaine estimée par Codex : 3 min, dont 40 s pour le chat (103 mots), 40 s pour les résultats et comptages, puis 1 min 40 s pour parcourir le graphe dbt. Temps estimé sans IA : 10 min (2 min pour préparer la copie, 3 min pour lancer le build et vérifier les comptages, 3 min pour générer et contrôler le graphe, 2 min pour conserver les preuves).
+RELANCE 1  : Sabrina demande à Codex d’estimer le temps de vérification. Le calcul et ses hypothèses figurent dans le champ TEMPS.
+TEMPS DE LA RELANCE : 1 min 9 s observées du début du tour jusqu’au calcul. Pour le total avec IA, ajout estimé de 20 s pour formuler les demandes et 30 s pour lire la réponse à la relance. Avec les deux délais observés comptés comme temps d’attente, durée totale estimée de 8 min 34 s à ce stade, soit environ 1 min de gain. Temps effectif de vérification non mesuré.
+--------------------------------------------------------------------------------
