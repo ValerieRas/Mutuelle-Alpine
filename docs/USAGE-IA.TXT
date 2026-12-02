@@ -212,3 +212,17 @@ TEMPS      : Durée interne du build mesurée par dbt : 0,95 s. Durée du tour i
 RELANCE 1  : Sabrina demande de consigner ces 10 min ensemble. La durée a été reportée dans le champ TEMPS.
 TEMPS DE LA RELANCE : 44 s observées du début du tour jusqu’au relevé avant l’écriture.
 --------------------------------------------------------------------------------
+#ID        : 014
+DATE       : 2026-12-02
+AUTEUR     : Sabrina
+LOT TP     : L2 — Exercice 3, marts Gold
+OUTIL      : Codex
+POURQUOI   : Construire le schéma en étoile et vérifier que chaque sinistre reste traçable et compté une seule fois.
+DEMANDE    : Créer fct_sinistres au grain d’un sinistre valide, dim_assure, dim_contrat, dim_prestataire, dim_date et la quarantaine sinistres_rejets.
+RÉSULTAT   : Les six tables Gold sont implémentées sur feat/l2-dbt. Le kit donne 11 883 lignes distinctes dans fct_sinistres et 117 lignes motivées dans la quarantaine. Validation de Sabrina en attente.
+CE QUI A ÉTÉ REFUSÉ / CORRIGÉ : Les clés assuré et contrat sont pseudonymisées avec la macro existante. Les identifiants directs et le texte libre restent hors des tables Gold. Les jointures conservent les faits valides même si un référentiel manque et laissent sa clé à NULL. dim_date couvre les deux dates des faits. Les rejets gardent leur provenance Bronze.
+VÉRIFICATION : Codex a relu les pages 4 et 7 du cahier de TP. Sur une copie locale, dbt build --profiles-dir . valide 11 modèles et 31 tests, puis dbt docs generate produit le catalogue. Le test repartition_sinistres_gold compare toutes les occurrences de Silver à celles des faits et des rejets, avec leur motif. Les jointures aux quatre dimensions, dont les deux rôles de dates, conservent les 11 883 sinistres. Une deuxième copie avec un contrat dupliqué fait échouer le test pour les 3 occurrences ajoutées par la jointure. Le sel de test est pris en compte et le schéma Gold a été vérifié pour les identifiants directs.
+TEMPS      : Durée interne du build mesurée par dbt : 2,01 s. Durée du tour initial relevée dans l’historique Codex : 5 min 12 s (relevé partiel avant l’écriture : 4 min 43 s). Sabrina indique 15 min au total pour lire et comprendre l’étape Gold, réponse du chat et changements dans VS Code compris. Temps sans IA et gain ou perte non renseignés.
+RELANCE 1  : Sabrina indique 15 min de lecture et de compréhension. La durée a été reportée dans le champ TEMPS.
+TEMPS DE LA RELANCE : 22 s observées du début du tour jusqu’au relevé avant l’écriture.
+--------------------------------------------------------------------------------
