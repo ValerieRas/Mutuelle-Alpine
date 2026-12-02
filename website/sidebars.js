@@ -1,0 +1,16 @@
+module.exports = {guide: [
+ {type: 'link', label: 'Accueil', href: '/'},
+ 'introduction',
+ 'l0-cadrage',
+ 'l1-ingestion',
+ 'l2-modelisation',
+ 'l3-gouvernance',
+ 'l4-qualite',
+ 'l5-modele',
+ 'l6-rag',
+ 'l7-api',
+ 'l8-monitoring',
+ 'l9-ethique',
+ 'bonus-dagster',
+ 'glossaire',
+]};

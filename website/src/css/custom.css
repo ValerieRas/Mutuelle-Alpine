@@ -1,0 +1,20 @@
+:root { --ifm-color-primary: #176056; --ifm-color-primary-dark: #15564d; --ifm-color-primary-darker: #145249; --ifm-color-primary-darkest: #10433c; --ifm-color-primary-light: #196a5f; --ifm-color-primary-lighter: #1a6e63; --ifm-color-primary-lightest: #1e7d70; --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', sans-serif; --ifm-heading-font-weight: 720; --ifm-code-font-size: 92%; --ifm-line-height-base: 1.7; }
+[data-theme='dark'] { --ifm-color-primary: #79d6c5; --ifm-color-primary-dark: #5aceb8; --ifm-color-primary-darker: #4bcab2; --ifm-color-primary-darkest: #32ac96; --ifm-color-primary-light: #98ded2; --ifm-color-primary-lighter: #a7e2d8; --ifm-color-primary-lightest: #d6f1ec; }
+.maa-eyebrow { font-size: .9rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.maa-lead { max-width: 42rem; font-size: 1.25rem; }
+.markdown h2 { margin-top: 2.5rem; }
+.markdown table { font-size: .95rem; }
+:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 3px; }
+
+/* Manuel : fond clair par défaut, lecture resserrée, aucun effet décoratif. */
+.maa-manual { max-width: 58rem; padding: 3rem 1.25rem 4rem; }
+.maa-intro { padding-bottom: 2rem; border-bottom: 1px solid var(--ifm-color-emphasis-300); }
+.maa-intro h1 { font-size: clamp(2rem, 4vw, 2.5rem); line-height: 1.2; }
+.maa-manual section { margin-top: 2.5rem; }
+.maa-note { border-left: 3px solid var(--ifm-color-primary); padding: .5rem 1.25rem; margin-top: 3rem; }
+.maa-note p { margin: .5rem 0; }
+.markdown { max-width: 52rem; }
+.markdown table { display: block; overflow-x: auto; }
+.theme-doc-markdown h2 { scroll-margin-top: 5rem; }
+.markdown svg[id^='mermaid'] { max-width: 100%; height: auto; }
+@media (max-width: 600px) { .maa-manual { padding-top: 2rem; } }
