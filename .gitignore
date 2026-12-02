@@ -12,3 +12,10 @@ dbt/maa/target/
 dbt/maa/logs/
 .env
 __pycache__/
+
+# Site documentaire local
+website/node_modules/
+website/build/
+website/.docusaurus/
+website/.cache-loader/
+website/.validation-*/

@@ -4,6 +4,20 @@ Projet de gouvernance et de modélisation des données. L’équipe construit un
 
 **Équipe MAA** · BADIN-LÉGER Maxence, RASOLOFOARISON Valérie et Hammadi Sabrina.
 
+## Documentation pédagogique L0/L1
+
+Le [site Docusaurus](website/README.md) explique le cadrage, l’ingestion et leurs preuves. Les livrables du TP restent dans `docs/`.
+
+Avec Node.js 24 LTS et npm, depuis la racine :
+
+```powershell
+cd website
+npm ci
+npm start
+```
+
+Ouvrir `http://localhost:3000`. Sous PowerShell, utiliser `npm.cmd` si la politique d’exécution bloque `npm.ps1`. Pour vérifier le site : `npm run check` (contenu, compilation et liens internes). Aucune publication automatique.
+
 ## Reprendre le projet
 
 - [Contexte partagé](CONTEXTE.md) — cas métier, données, attendus des lots et critères d’évaluation.
