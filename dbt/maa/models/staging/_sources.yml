@@ -31,3 +31,9 @@ sources:
           owner: "Cellule Anti-Fraude"
           steward: "steward.enquetes@maa"
           sensibilite: "C4 - données relatives à des soupçons d'infraction"
+      - name: ingestion_batches
+        description: "Registre technique des versions importées pour les quatre exports CSV, y compris les exports vides."
+        meta:
+          owner: "Équipe Data MAA"
+          steward: "steward.ingestion@maa"
+          sensibilite: "C2 - interne"

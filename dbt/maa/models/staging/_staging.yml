@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: stg_sinistres
+    description: "Dernier événement par identifiant de sinistre. Les événements sans identifiant restent présents pour la quarantaine."
+    columns:
+      - name: id_sinistre
+        data_tests:
+          - unique
+          - not_null:
+              config:
+                where: motif_rejet is null
+      - name: motif_rejet
+        description: "Premier motif applicable. La valeur est nulle pour les sinistres valides."
+
+  - name: stg_assures
+    description: "Dernier export des assurés avec dates typées et identifiants conservés en texte."
+    columns:
+      - name: id_assure
+        data_tests: [not_null, unique]
+
+  - name: stg_contrats
+    description: "Dernier export des contrats avec dates et montants typés."
+    columns:
+      - name: id_contrat
+        data_tests: [not_null, unique]
+
+  - name: stg_prestataires
+    description: "Dernier export des prestataires. Le SIRET reste en texte pour préserver les zéros initiaux."
+    columns:
+      - name: id_prestataire
+        data_tests: [not_null, unique]
+
+  - name: stg_enquetes
+    description: "Dernier export des dossiers enquêtés avec leur conclusion si elle est renseignée."
+    columns:
+      - name: id_sinistre
+        data_tests: [not_null, unique]
+
+unit_tests:
+  - name: normalise_deduplique_et_garde_les_rejets
+    model: stg_sinistres
+    given:
+      - input: source('bronze', 'sinistres_events')
+        rows:
+          - offset: 1
+            ingested_at: '2026-01-01 10:00:00+00'
+            payload: '{"id_sinistre":"S1","id_contrat":"C1","date_survenance":"2025-12-01","date_declaration":"2025-12-02","montant_declare":400,"type_sinistre":"collision"}'
+          - offset: 2
+            ingested_at: '2026-01-01 11:00:00+00'
+            payload: &sinistre_corrige '{"id_sinistre":"S1","id_contrat":"C1","date_survenance":"2025-12-01","date_declaration":"2025-12-02","montant_declare":"1234,56","type_sinistre":" COLLISION "}'
+          - offset: 3
+            ingested_at: '2026-01-01 11:00:00+00'
+            payload: *sinistre_corrige
+          - offset: 4
+            ingested_at: '2026-01-01 11:00:00+00'
+            payload: '{"id_sinistre":"S2","id_contrat":"C1","date_survenance":"2025-12-02","date_declaration":"2025-12-01","montant_declare":12,"type_sinistre":"vol"}'
+          - offset: 5
+            ingested_at: '2026-01-01 11:00:00+00'
+            payload: '{"id_sinistre":"S3","id_contrat":"C1","date_survenance":"2025-12-01","date_declaration":"2025-12-02","montant_declare":"inconnu","type_sinistre":"vol"}'
+          - offset: 6
+            ingested_at: '2026-01-01 11:00:00+00'
+            payload: '{"id_sinistre":'
+          - offset: 7
+            ingested_at: '2026-01-01 11:00:00+00'
+            payload: '{}'
+    expect:
+      rows:
+        - {id_sinistre: S1, offset: 3, montant_declare: 1234.56, type_sinistre: collision, motif_rejet: null}
+        - {id_sinistre: S2, offset: 4, montant_declare: 12, type_sinistre: vol, motif_rejet: declaration_avant_survenance}
+        - {id_sinistre: S3, offset: 5, montant_declare: null, type_sinistre: vol, motif_rejet: montant_manquant_ou_invalide}
+        - {id_sinistre: null, offset: 6, montant_declare: null, type_sinistre: null, motif_rejet: json_invalide}
+        - {id_sinistre: null, offset: 7, montant_declare: null, type_sinistre: null, motif_rejet: id_sinistre_manquant}
+
+  - name: respecte_un_dernier_export_vide
+    model: stg_prestataires
+    given:
+      - input: source('bronze', 'prestataires')
+        rows:
+          - {id_prestataire: P1, _batch_id: ancien}
+      - input: source('bronze', 'ingestion_batches')
+        rows:
+          - {dataset: prestataires, batch_id: ancien, ingested_at: '2026-01-01 00:00:00+00', row_count: 1}
+          - {dataset: prestataires, batch_id: nouveau, ingested_at: '2026-01-02 00:00:00+00', row_count: 0}
+    expect:
+      rows: []
