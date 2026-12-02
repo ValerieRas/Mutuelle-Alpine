@@ -331,9 +331,12 @@ DATE       : 2026-12-02
 AUTEUR     : Maxence
 LOT TP     : L3 — Catalogue et registre des traitements
 OUTIL      : Codex
+POURQUOI   : À la reprise du pipeline de Sabrina, l’équipe devait pouvoir retrouver qui répond de chaque jeu de données et à quelles conditions il peut être consulté. Le catalogue sert aussi à expliquer pourquoi une personne autorisée à utiliser le score n’a pas forcément besoin des données d’enquête.
 DEMANDE    : Formaliser le catalogue, le registre RGPD et les règles de minimisation du L3.
 RÉSULTAT   : Catalogue Bronze, Gold et ML complété. Registre des traitements et limites DPO/juridiques documentés.
 VÉRIFICATION : Relecture des entrées YAML et du registre.
+PRÉCISIONS : La relecture de governance/catalogue.yml a porté sur les cinq sources Bronze, la table de faits et la projection de score. Pour chacune, le catalogue indique le responsable, le steward, la classification, la présence de données personnelles, la finalité, la base légale proposée, la rétention et les rôles d’accès.
+POINT À VALIDER : Le registre précise que le score oriente les dossiers vers une enquête et que la décision d’indemnisation reste humaine. La durée de conservation et la base légale proposées restent à examiner avec le DPO et les responsables métier.
 TEMPS      : 20 min, temps retenu par Maxence pour le catalogue, le registre et la minimisation.
 --------------------------------------------------------------------------------
 #ID        : 022
@@ -341,8 +344,12 @@ DATE       : 2026-12-02
 AUTEUR     : Maxence
 LOT TP     : L3 — Gouvernance et vérification
 OUTIL      : Codex
+POURQUOI   : Donner à l’équipe un point de reprise pour savoir qui prépare un changement, qui le valide et qui doit être consulté lorsqu’il touche les données de sinistres.
+DEMANDE    : Compléter la matrice RACI du cahier de TP et réunir les contrôles que le binôme pourra reproduire pendant la démonstration.
 RÉSULTAT   : RACI, matrice des accès, limites RGPD et fiche de vérification L3 ajoutés.
 VÉRIFICATION : décisions humaines, moindre privilège et test de rupture documentés.
+PRÉCISIONS : governance/l3_gouvernance.md répartit les responsabilités entre owner, steward, data engineer, ML engineer, DPO et consommateur. La matrice des accès répond à une autre question concrète : quelles données chaque rôle peut-il consulter pour accomplir sa tâche ?
+REPRISE    : docs/verification-l3.md décrit l’essai de renommage volontaire sur une copie de travail. Pour présenter la rupture, il faut conserver le nom de la colonne modifiée, la commande de build ciblée et le premier message d’erreur. Le binôme peut ainsi relier l’échec au changement de schéma.
 TEMPS      : 25 min, temps retenu par Maxence pour le RACI, la matrice des accès et la fiche de vérification.
 --------------------------------------------------------------------------------
 #ID        : 023
@@ -350,8 +357,12 @@ DATE       : 2026-12-02
 AUTEUR     : Maxence
 LOT TP     : L3 — Lignée technique
 OUTIL      : Codex
+DEMANDE    : Rendre les dépendances des données consultables dans Marquez et protéger le schéma de gold.fct_sinistres, dont dépendent les traitements en aval.
 RÉSULTAT   : `governance/lineage_emit.py` ajoute une émission OpenLineage synthétique Bronze → Silver → Gold → ML, sans lignes ni données personnelles.
 VÉRIFICATION : Émission API testée après démarrage de Marquez.
+CONTRAT    : Le contrat dbt impose les noms et types de colonnes de fct_sinistres. Le fichier governance/data_contract_fct_sinistres.yaml précise les règles de qualité, la cible de fraîcheur de 24 h et la politique à suivre en cas de changement. Cette durée est un engagement documenté ; sa tenue dans le temps reste à mesurer.
+CORRECTION : Le premier build avec le contrat a échoué lorsque DuckDB a interprété offset comme un mot réservé. Les identifiants partition et offset ont ensuite été placés entre guillemets dans la définition dbt, en conservant les noms attendus par les consommateurs.
+VÉRIFICATION DU CONTRAT : Après correction, dbt build --select fct_sinistres --profiles-dir . a donné PASS=12, WARN=0, ERROR=0, SKIP=0. Le résultat PASS=50 du build complet correspond à la validation L2 antérieure. La validation après correction porte sur la sélection fct_sinistres.
 TEMPS      : 45 min, temps retenu par Maxence pour la lignée, `dbt-ol`, le script Python et le data contract `fct_sinistres`.
 --------------------------------------------------------------------------------
 #ID        : 024
@@ -359,7 +370,23 @@ DATE       : 2026-12-02
 AUTEUR     : Maxence
 LOT TP     : L3 — Stabilisation Marquez
 OUTIL      : Codex
+POURQUOI   : Pour préparer la démonstration, il fallait vérifier que Marquez recevait réellement l’événement Python et permettait de retrouver l’exécution.
+DEMANDE    : Lever le blocage de démarrage du profil lineage et conserver une procédure de vérification reproductible.
 RÉSULTAT   : Alias PostgreSQL Marquez ajouté dans Compose et démarrage ciblé documenté.
 VÉRIFICATION : Compose, émission OpenLineage et API Marquez validés. Job L3 `COMPLETED`.
+CORRECTION : Le service de base de données du projet s’appelle marquez-db. L’ajout de l’alias réseau postgres donne à Marquez le nom d’hôte attendu pour joindre cette base. La commande de démarrage ciblée figure dans docs/verification-l3.md.
+PREUVE     : Après docker compose config --quiet, les services marquez-db, marquez et marquez-web ont été démarrés. Le script Python a envoyé son événement, puis l’API Marquez a renvoyé le job maa-l3-lineage-demo avec l’état COMPLETED. Cette vérification couvre la réception du job de démonstration. La capture du graphe complet depuis le topic Kafka reste à confirmer.
 TEMPS      : 15 min, temps retenu par Maxence pour le diagnostic, la correction Marquez et la documentation.
+--------------------------------------------------------------------------------
+#ID        : 025
+DATE       : 2026-12-02
+AUTEUR     : Maxence
+LOT TP     : L3 (réécriture des entrées du journal d’usage de l’IA)
+OUTIL      : Codex
+POURQUOI   : En relisant le journal sur main, l’équipe retrouvait les entrées de Valérie en fin de fichier. Les quatre usages L3 de Maxence figuraient dans le gabarit « FORMAT D’UNE ENTRÉE », et deux de leurs numéros étaient déjà attribués à Valérie.
+DEMANDE    : Repartir du texte partagé, remettre les usages L3 à leur place et détailler les demandes, les corrections et les preuves en suivant l’exemple de l’entrée 020.
+CE QUI A ÉTÉ CORRIGÉ : La première version de la PR #12 changeait uniquement quatre numéros. Après relecture du diff par Maxence, les quatre blocs ont été déplacés après l’entrée 020, dans l’ordre du travail réalisé.
+RÉSULTAT   : Les entrées 021 à 024 couvrent successivement le catalogue, la gouvernance, la lignée avec le contrat dbt, puis Marquez. Leur rédaction précise notamment pourquoi le build ciblé a été relancé et comment la réception du job de démonstration a été vérifiée.
+VÉRIFICATION : Contrôle de l’ordre des entrées réelles de 001 à 025 en excluant l’exemple du gabarit, puis contrôle du diff avec git diff --check.
+TEMPS      : Durée de la réécriture non mesurée.
 --------------------------------------------------------------------------------
