@@ -8,6 +8,8 @@ Entrées : scripts, sources, tests et destination identifiée. Traitement : comp
 Fichiers : [tests du consommateur](https://github.com/ValerieRas/Mutuelle-Alpine/blob/56d009a/tests/test_ingestion_consumer.py) et [du batch](https://github.com/ValerieRas/Mutuelle-Alpine/blob/56d009a/tests/test_ingestion_referentiels.py).
 
 ## Tests automatisés
+Les résultats chiffrés ci-dessous proviennent de la première intervention ; aucun test n’a été exécuté pendant la relance d’extension du manuel.
+
 Depuis la racine, PowerShell :
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/test_ingestion_consumer.py tests/test_ingestion_referentiels.py -q

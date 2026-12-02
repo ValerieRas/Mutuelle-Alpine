@@ -1,6 +1,10 @@
-# Site documentaire MAA · L0/L1
+# Manuel MAA · L0 à L9 et bonus Dagster
 
-Site local en français, issu du template officiel Docusaurus classic 3.10.2. Les livrables du TP restent dans `../docs/`. Le contenu pédagogique est dans `docs/`, la navigation dans `sidebars.js` et les styles dans `src/css/custom.css`.
+Site local en français, issu du template officiel Docusaurus classic 3.10.2. Les livrables du TP restent dans `../docs/`. Le contenu pédagogique est dans `docs/`, la navigation dans `sidebars.js` et les styles dans `src/css/custom.css`. L0/L1 réalisés, L2 en cours, L3–L9 à venir sont des états déclarés par l’équipe, distincts des preuves techniques.
+
+La relance d’extension et de correction a été traitée **sans installation du site, test, build, serveur ni pipeline**, selon la demande. Les commandes ci-dessous sont à lancer manuellement. Les réussites consignées dans le bilan L0/L1 appartiennent à l’intervention précédente et ne valident pas cette nouvelle version.
+
+Pour l’erreur `tooltipElem.transition is not a function`, voir le [diagnostic et le protocole de survol manuel](docs/verifications/site.md). Le module client charge explicitement d3-transition ; l’efficacité de ce correctif reste à confirmer dans le navigateur.
 
 ## Démarrer depuis un clone
 

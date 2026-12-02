@@ -1,5 +1,7 @@
 # Livraison du site documentaire L0/L1
 
+Ce bilan conserve l’historique de la première intervention. La relance demandée par Valérie, avec commits locaux, correction Mermaid et extension L0–L9, est décrite dans [site-manuel-tp.md](site-manuel-tp.md). Les tests mentionnés ci-dessous n’ont pas été relancés pendant cette extension.
+
 Date : 2 décembre 2026. Branche : `docs`, créée depuis `origin/main` au commit `56d009a`, après fetch. La branche exacte n’existait ni localement ni sur le distant consulté. Le suivi automatique hérité de `origin/main` a été retiré pour éviter un push implicite vers main.
 
 ## Périmètre et fichiers

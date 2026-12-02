@@ -26,7 +26,7 @@ Proposition de titre : `L1 — prouver le rejeu du consommateur`. Décrire le be
 ## Faire relire une PR
 Avant la revue : lire le diff, vérifier les chemins, exécuter les contrôles du périmètre, puis signaler les limites. Une documentation passe `npm run check` dans `website/`. Une évolution L1 doit aussi passer les tests existants et, pour une garantie de broker, un contrôle réel adapté.
 
-Les [consignes locales](https://github.com/ValerieRas/Mutuelle-Alpine/blob/56d009a/AGENTS.md) disent : « Sans validation explicite du livrable concerné, ne pas créer de commit ni effectuer de push. » La version présente reste donc locale pour relecture. Après validation, préparer un commit documentaire ciblé, pousser la branche et créer ou mettre à jour une PR vers main. Ne pas inclure le fichier local préexistant par inadvertance. Ne jamais fusionner ni forcer un push.
+Les [consignes locales](https://github.com/ValerieRas/Mutuelle-Alpine/blob/56d009a/AGENTS.md) demandent une validation avant commit/push. Pour cette relance, Valérie autorise explicitement deux commits locaux, un de sauvegarde puis un d’amélioration, et interdit le push automatique. Cette instruction précise prime pour cette livraison ; elle ne vaut ni validation technique du site ni autorisation de publier. Ne pas inclure le fichier local préexistant par inadvertance. Après une future autorisation de push, suivre le workflow PR sans fusion ni push forcé.
 
 La convention ordinaire est `feature/<sujet>` ; le nom exact `docs` est demandé pour cette tâche. Aucun workflow de déploiement n’est ajouté. La compilation produit un site local, sans publication.
 

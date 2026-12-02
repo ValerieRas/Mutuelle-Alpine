@@ -4,9 +4,9 @@ Projet de gouvernance et de modélisation des données. L’équipe construit un
 
 **Équipe MAA** · BADIN-LÉGER Maxence, RASOLOFOARISON Valérie et Hammadi Sabrina.
 
-## Documentation pédagogique L0/L1
+## Documentation pédagogique du TP · L0 à L9
 
-Le [site Docusaurus](website/README.md) explique le cadrage, l’ingestion et leurs preuves. Les livrables du TP restent dans `docs/`.
+Le [site Docusaurus](website/README.md) explique le parcours complet, les concepts et les vérifications manuelles. Avancement déclaré : L0/L1 réalisés, L2 en cours, L3–L9 à venir, Dagster optionnel/non commencé. Les livrables du TP restent dans `docs/`.
 
 Avec Node.js 24 LTS et npm, depuis la racine :
 

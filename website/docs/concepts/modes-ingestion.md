@@ -15,6 +15,19 @@ Pour MAA, une déclaration peut devoir être disponible sans attendre l’export
 Ici, seules des sources CSV sont fournies pour les référentiels. Le batch est donc concret et simple. Une exécution quotidienne est une proposition à confronter à la fraîcheur métier ; aucun ordonnanceur ni connecteur CDC n’est implémenté dans L1.
 
 ## Le vocabulaire Kafka dans ce dépôt
+```mermaid
+flowchart TD
+ E["Déclarations JSONL"] --> P["Producer : clé id_sinistre"]
+ P --> K["Topic : 3 partitions demandées"]
+ K --> C["Consumer : offsets par partition"]
+ C --> B["Bronze DuckDB"]
+ R["Exports CSV"] --> L["Batch Python"]
+ L --> B
+ S["Base transactionnelle éventuelle"] -.-> D["CDC Debezium : comparaison théorique"]
+ D -.-> K
+```
+Les traits pleins décrivent la voie L1 présente dans le code et déclarée réalisée. Le CDC pointillé est seulement une alternative conceptuelle, sans connecteur ni base transactionnelle dans le TP actuel. Les offsets permettent de reprendre chaque partition sans que Kafka connaisse les règles métier des sinistres.
+
 | Terme | Sens concret |
 | --- | --- |
 | Message | Une ligne de déclaration publiée, avec clé, valeur et en-têtes. |

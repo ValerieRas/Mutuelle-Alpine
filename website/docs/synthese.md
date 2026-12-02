@@ -3,6 +3,8 @@ title: Synthèse L0/L1 et checklist finale
 ---
 La lecture du code et les contrôles du **2 décembre 2026** portent sur la base `56d009a`. Une case cochée indique seulement la preuve décrite. Une case vide peut avoir un code présent mais aucune vérification effective aujourd’hui.
 
+**Archive des résultats de la première intervention.** Aucun de ces contrôles n’a été relancé pendant l’extension du site à L0–L9. L’[avancement actuel](avancement.md) est une déclaration séparée ; les [procédures manuelles](verifications/l0-l1.md) sont à exécuter par l’équipe.
+
 ## Preuves et limites
 | Contrôle | État du jour | Preuve et portée |
 | --- | --- | --- |

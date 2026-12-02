@@ -19,7 +19,8 @@ if (new Set(menu).size !== menu.length || menu.length !== ids.length || ids.some
 let diagrams = 0;
 let sourceLinks = 0;
 for (const name of pages) {
-  const content = fs.readFileSync(name, 'utf8');
+  // Un clone Windows peut appliquer CRLF : le contrôle doit lire les deux formes.
+  const content = fs.readFileSync(name, 'utf8').replace(/\r\n/g, '\n');
   if (!/^---\ntitle: .+\n---\n/.test(content)) throw new Error(`Titre manquant : ${name}`);
   if ((content.match(/^```/gm) || []).length % 2) throw new Error(`Bloc de code non fermé : ${name}`);
   diagrams += (content.match(/^```mermaid/gm) || []).length;

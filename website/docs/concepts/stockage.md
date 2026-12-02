@@ -11,6 +11,14 @@ title: Du brut au modèle de données
 Ces termes décrivent des choix d’organisation et de capacités. Une base DuckDB avec un schéma nommé Bronze ne prouve pas une plateforme Lakehouse distribuée : le dépôt L1 ne déploie ni stockage objet ni format de tables de lac transactionnel. C’est une mise en pratique locale et pédagogique de la conservation du brut.
 
 ## Bronze, Silver et Gold
+```mermaid
+flowchart TD
+ B["Bronze : brut et provenance, L1 réalisé déclaré"] -.-> S["Silver : typage et règles, L2 en cours"]
+ S -.-> G["Gold : modèle métier, L2 en cours"]
+ G -.-> M["Consommateurs futurs : modèle et indicateurs"]
+```
+Les flèches pointillées décrivent les transformations prévues. Le nom des couches ne prouve pas qu’elles sont construites ; voir l’avancement déclaré et les gabarits L2.
+
 | Couche | Question | Situation dans ce guide |
 | --- | --- | --- |
 | Bronze | Qu’a-t-on reçu, d’où et quand ? | Événements textuels, valeurs CSV, positions et empreintes. |
